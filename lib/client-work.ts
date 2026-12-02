@@ -13,27 +13,51 @@ export type ClientWorkSet = {
   chapter?: string;
 };
 
-export const scribbleBooth: ClientWorkSet = {
-  title: "Scribble Booth",
+/** `count` vertical 720x1280 clips at /<folder>/<folder>-<n>.mp4 with matching -poster.jpg. */
+const reels = (folder: string, count: number, label: string): ClientVideo[] =>
+  Array.from({ length: count }, (_, i) => ({
+    src: `/${folder}/${folder}-${i + 1}.mp4`,
+    poster: `/${folder}/${folder}-${i + 1}-poster.jpg`,
+    width: 720,
+    height: 1280,
+    title: `${label} reel ${i + 1}`,
+  }));
+
+export const video360: ClientWorkSet = {
+  title: "360 Degree Video Booth",
   category: "Video",
-  description: "Hand-drawn animated accents bring guest clips to life. Real footage and guest-facing screens from a delivered event.",
-  videos: [
-    { src: "/scribble-video-1.mp4", poster: "/scribble-video-1-poster.jpg", width: 720, height: 1280, title: "Scribble Booth reel 1" },
-    { src: "/scribble-video-2.mp4", poster: "/scribble-video-2-poster.jpg", width: 720, height: 1280, title: "Scribble Booth reel 2" },
-    { src: "/scribble-video-3.mp4", poster: "/scribble-video-3-poster.jpg", width: 720, height: 1280, title: "Scribble Booth reel 3" },
-  ],
+  description: "Guests step onto the platform while the camera orbits them for a slow-motion, branded clip. Real setups and guest videos from delivered events.",
+  imagesLabel: "On the floor",
+  videos: reels("360-video-booth", 8, "360 Video Booth"),
+  images: [],
+};
+
+export const customBranding: ClientWorkSet = {
+  title: "Customized Branding Photobooth",
+  category: "Photo",
+  description: "A photobooth wrapped end to end in the client's brand, from the shell to the on-screen flow. Real footage from delivered brand activations.",
+  imagesLabel: "On the floor",
+  videos: reels("custom-branding", 4, "Customized Branding Photobooth"),
   images: [
-    { src: "/scribble-shot-1.jpg", width: 1055, height: 1703, title: "Scribble Booth screen 1" },
-    { src: "/scribble-shot-2.jpg", width: 1170, height: 2050, title: "Scribble Booth screen 2" },
-    { src: "/scribble-shot-3.jpg", width: 1170, height: 2055, title: "Scribble Booth screen 3" },
-    { src: "/scribble-shot-4.jpg", width: 1170, height: 1553, title: "Scribble Booth screen 4" },
-    { src: "/scribble-shot-5.jpg", width: 1170, height: 1462, title: "Scribble Booth screen 5" },
-    { src: "/scribble-shot-6.webp", width: 640, height: 1137, title: "Scribble Booth screen 6" },
+    { src: "/custom-branding/custom-branding-shot-1.webp", width: 1280, height: 1706, title: "Branded photobooth for a 80th anniversary retail activation" },
+    { src: "/custom-branding/custom-branding-shot-2.webp", width: 1280, height: 1706, title: "Branded photobooth in a retail store" },
+  ],
+};
+
+export const classicBooth: ClientWorkSet = {
+  title: "Classic Photobooth",
+  category: "Photo",
+  description: "The ECHO ring-light booth with instant prints and props, set up for weddings, parties and mall activations. Real footage from delivered events.",
+  imagesLabel: "On the floor",
+  videos: reels("classic-booth", 8, "Classic Photobooth"),
+  images: [
+    { src: "/classic-booth/classic-booth-shot-1.webp", width: 1280, height: 1706, title: "Classic photobooth with print station at an outdoor event" },
+    { src: "/classic-booth/classic-booth-shot-2.webp", width: 1280, height: 1706, title: "Classic photobooth at a themed party" },
   ],
 };
 
 export const magicMirror: ClientWorkSet = {
-  title: "Magic Mirror",
+  title: "Royal Magic Mirror",
   category: "Photo",
   description: "A full-length interactive mirror with guided captures and branded overlays. Real footage from delivered events.",
   chapter: "Selected work",
@@ -64,5 +88,10 @@ export const portfolioPreview = (w: ClientWorkSet): ClientWorkSet => ({
  */
 export const workBySlug: Record<string, ClientWorkSet> = {
   "magic-mirror-selfie-booth": magicMirror,
-  "scribble-video-booth": scribbleBooth,
+  "360-video-booth": video360,
+  "customized-branding-photo-booth": customBranding,
+  "classic-photo-booth": classicBooth,
 };
+
+/** All booth footage sets, in display order. */
+export const allWork: ClientWorkSet[] = Object.values(workBySlug);

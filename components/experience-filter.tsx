@@ -4,7 +4,7 @@ import { useState } from "react";
 import { experiences } from "@/lib/data";
 import { ExperienceCard } from "./experience-card";
 
-const filters = ["All", "Photo", "Video", "AI", "Immersive"] as const;
+const filters = ["All", "Photo", "Video", "AI", "Immersive", "Games"] as const;
 
 export function ExperienceFilter() {
   const [active, setActive] = useState<(typeof filters)[number]>("All");

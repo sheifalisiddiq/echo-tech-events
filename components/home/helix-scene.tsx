@@ -9,7 +9,7 @@ import { Reveal } from "@/components/reveal";
 import { ScrollTrigger } from "@/lib/gsap";
 import { experiences } from "@/lib/data";
 
-const FILTERS = ["All", "Photo", "Video", "AI", "Immersive"] as const;
+const FILTERS = ["All", "Photo", "Video", "AI", "Immersive", "Games"] as const;
 type Filter = (typeof FILTERS)[number];
 
 const RADIUS = 4.4;

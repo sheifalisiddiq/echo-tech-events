@@ -4,7 +4,7 @@ export type Experience = {
   slug: string;
   title: string;
   shortTitle: string;
-  category: "Photo" | "Video" | "AI" | "Immersive";
+  category: "Photo" | "Video" | "AI" | "Immersive" | "Games";
   description: string;
   image: string;
   /** Real delivered-event footage; when set, cards play it instead of the stock image. */
@@ -29,23 +29,25 @@ const photos = {
 };
 
 export const experiences: Experience[] = [
-  { slug: "magic-mirror-selfie-booth", title: "Magic Mirror Selfie Booth", shortTitle: "Magic Mirror", category: "Photo", description: "A full-length interactive mirror with guided captures and branded overlays.", image: photos.gala, video: "/magic-mirror/magic-mirror-1.mp4", poster: "/magic-mirror/magic-mirror-1-poster.jpg", featured: true },
-  { slug: "dslr-candy-photo-booth", title: "DSLR Candy Photo Booth", shortTitle: "DSLR Candy", category: "Photo", description: "Studio-quality portraits from a compact, beautifully styled booth.", image: photos.camera },
-  { slug: "classic-photo-booth", title: "Classic Photo Booth", shortTitle: "Classic Booth", category: "Photo", description: "A timeless open-air capture experience refined for modern events.", image: photos.light },
-  { slug: "enclosed-pod-photo-booth", title: "Enclosed Pod Photo Booth", shortTitle: "Enclosed Pod", category: "Photo", description: "An intimate booth format for candid, high-energy photo moments.", image: photos.blue },
-  { slug: "magazine-photo-booth", title: "Magazine Photo Booth", shortTitle: "Magazine Booth", category: "Immersive", description: "Guests step inside a dimensional magazine cover built around your brand.", image: photos.confetti, featured: true },
-  { slug: "instant-print-photo-booth", title: "Instant Print Photo Booth", shortTitle: "Instant Print", category: "Photo", description: "Beautiful on-the-spot prints designed as take-home event keepsakes.", image: photos.gala },
-  { slug: "360-video-booth", title: "360 Video Booth", shortTitle: "360 Video", category: "Video", description: "Dynamic orbiting video clips with event-ready effects and branding.", image: photos.dj, featured: true },
-  { slug: "glambot-experience", title: "Glambot / Robotic Camera Experience", shortTitle: "Glambot", category: "Video", description: "Cinematic, high-speed camera moves for red-carpet-level slow motion.", image: photos.robotic, featured: true },
-  { slug: "reel-booth", title: "Reel Booth", shortTitle: "Reel Booth", category: "Video", description: "Social-first vertical content captured and styled live at your event.", image: photos.concert, featured: true },
-  { slug: "ai-photo-booth", title: "AI Photo Booth", shortTitle: "AI Photo Booth", category: "AI", description: "Turn portraits into imaginative branded worlds using generative AI.", image: photos.tech, featured: true },
-  { slug: "ai-face-swap-experience", title: "AI Face Swap Experience", shortTitle: "AI Face Swap", category: "AI", description: "Playful, themed transformations created for shareable guest moments.", image: photos.camera },
-  { slug: "green-screen-photo-booth", title: "Green Screen Photo Booth", shortTitle: "Green Screen", category: "Immersive", description: "Transport guests into any scene with tailored digital environments.", image: photos.stage },
-  { slug: "anti-gravity-photo-booth", title: "Anti Gravity Photo Booth", shortTitle: "Anti Gravity", category: "Immersive", description: "A perspective-bending set that creates impossible-looking portraits.", image: photos.light },
-  { slug: "scribble-video-booth", title: "Scribble Video Booth", shortTitle: "Scribble Video", category: "Video", description: "Hand-drawn animated accents transform short clips into lively content.", image: photos.robotic, video: "/scribble-video-1.mp4", poster: "/scribble-video-1-poster.jpg", featured: true },
+  { slug: "magic-mirror-selfie-booth", title: "Royal Magic Mirror", shortTitle: "Royal Magic Mirror", category: "Photo", description: "A full-length interactive mirror with guided captures and branded overlays.", image: photos.gala, video: "/magic-mirror/magic-mirror-1.mp4", poster: "/magic-mirror/magic-mirror-1-poster.jpg", featured: true },
+  { slug: "dslr-candy-photo-booth", title: "DSLR Candy Photobooth", shortTitle: "DSLR Candy", category: "Photo", description: "Studio-quality portraits from a compact, beautifully styled booth.", image: photos.camera },
+  { slug: "customized-branding-photo-booth", title: "Customized Branding Photobooth", shortTitle: "Custom Branding", category: "Photo", description: "A photobooth wrapped end to end in your brand, from the shell to the on-screen flow.", image: photos.blue, video: "/custom-branding/custom-branding-1.mp4", poster: "/custom-branding/custom-branding-1-poster.jpg", featured: true },
+  { slug: "classic-photo-booth", title: "Classic Photobooth", shortTitle: "Classic Booth", category: "Photo", description: "The ring-light booth with instant prints and props, refined for modern events.", image: photos.light, video: "/classic-booth/classic-booth-1.mp4", poster: "/classic-booth/classic-booth-1-poster.jpg", featured: true },
+  { slug: "overhead-photo-booth", title: "Overhead Photobooth", shortTitle: "Overhead", category: "Photo", description: "A top-down camera turns the floor into the frame for playful, creative group shots.", image: photos.confetti },
+  { slug: "360-video-booth", title: "360 Degree Video Booth", shortTitle: "360 Video", category: "Video", description: "Dynamic orbiting video clips with event-ready effects and branding.", image: photos.dj, video: "/360-video-booth/360-video-booth-1.mp4", poster: "/360-video-booth/360-video-booth-1-poster.jpg", featured: true },
+  { slug: "ai-photo-booth", title: "AI Photobooth", shortTitle: "AI Photo Booth", category: "AI", description: "Turn portraits into imaginative branded worlds using generative AI.", image: photos.tech, featured: true },
+  { slug: "ai-video-booth", title: "AI Video Booth", shortTitle: "AI Video Booth", category: "AI", description: "Short guest clips transformed into stylized, branded AI videos ready to share.", image: photos.concert },
+  { slug: "anti-gravity-photo-booth", title: "Anti Gravity Photobooth", shortTitle: "Anti Gravity", category: "Immersive", description: "A perspective-bending set that creates impossible-looking portraits.", image: photos.light },
+  { slug: "glambot-experience", title: "Glambot", shortTitle: "Glambot", category: "Video", description: "Cinematic, high-speed robotic camera moves for red-carpet-level slow motion.", image: photos.robotic, featured: true },
+  { slug: "kaleidoscope-photo-booth", title: "Kaleidoscope Photobooth", shortTitle: "Kaleidoscope", category: "Immersive", description: "Mirrored, multiplied reflections that turn every guest into a living pattern.", image: photos.stage },
+  { slug: "photo-mosaic-wall", title: "Photo Mosaic Wall", shortTitle: "Mosaic Wall", category: "Photo", description: "Guest photos printed as tiles that build a large branded mosaic through the event.", image: photos.keynote },
+  { slug: "spin-the-wheel", title: "Spin The Wheel", shortTitle: "Spin The Wheel", category: "Games", description: "A branded prize wheel that draws crowds and rewards every spin.", image: photos.confetti },
+  { slug: "tic-tac-toe-game", title: "Tic Tac Toe Game", shortTitle: "Tic Tac Toe", category: "Games", description: "A giant, branded take on the classic game for quick head-to-head play.", image: photos.gala },
+  { slug: "timer-challenge", title: "Timer Challenge", shortTitle: "Timer Challenge", category: "Games", description: "Stop the clock at the perfect moment to win, a simple game with real suspense.", image: photos.stage },
+  { slug: "quiz-game", title: "Quiz Game", shortTitle: "Quiz Game", category: "Games", description: "An interactive touchscreen quiz tailored to your brand, product or audience.", image: photos.tech },
 ];
 
-/** Experiences with real footage (Magic Mirror, Scribble): shown on the home rail and given a video page. */
+/** Experiences with real footage: shown on the home rail and given a video page. */
 export const featured = experiences.filter((item) => item.slug in workBySlug);
 
 export const portfolioItems = [

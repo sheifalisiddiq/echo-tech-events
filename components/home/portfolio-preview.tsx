@@ -7,13 +7,13 @@ import { ArrowUpRight } from "lucide-react";
 import { AutoplayVideo } from "@/components/autoplay-video";
 import { Reveal } from "@/components/reveal";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { scribbleBooth } from "@/lib/client-work";
+import { customBranding, video360 } from "@/lib/client-work";
 
 /** Home portfolio teaser: three real pieces of delivered work drifting at different speeds. */
 export function PortfolioPreview() {
   const grid = useRef<HTMLDivElement>(null);
-  const [v1, v2] = scribbleBooth.videos;
-  const shot = scribbleBooth.images[1];
+  const [v1, v2] = video360.videos;
+  const shot = customBranding.images[0];
 
   useGSAP(
     () => {
@@ -40,7 +40,7 @@ export function PortfolioPreview() {
       <Reveal className="section-heading split-heading">
         <div><span className="chapter-tag">02 / Selected work</span><h2>Moments with<br /><em>presence.</em></h2></div>
         <div>
-          <p>Real footage and guest screens from a delivered {scribbleBooth.title} activation.</p>
+          <p>Real footage from delivered ECHO events, from 360 video to fully branded booths.</p>
           <Link href="/portfolio" className="text-link">View full portfolio <ArrowUpRight /></Link>
         </div>
       </Reveal>

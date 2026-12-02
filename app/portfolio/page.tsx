@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { ClientWork } from "@/components/client-work";
 import { VideoGallery } from "@/components/video-gallery";
-import { magicMirror, portfolioPreview, PREVIEW_IMAGES, PREVIEW_VIDEOS, scribbleBooth, workBySlug } from "@/lib/client-work";
+import { allWork, portfolioPreview, PREVIEW_IMAGES, PREVIEW_VIDEOS, workBySlug } from "@/lib/client-work";
 
 export const metadata: Metadata = { title: "Portfolio", description: "Explore the visual direction for ECHO TECH EVENTS projects across corporate, brand, government and private events." };
 
@@ -36,15 +36,14 @@ export default function PortfolioPage() {
           ))}
         </div>
       </section>
-      <ClientWork work={portfolioPreview(scribbleBooth)} />
-      <ClientWork work={portfolioPreview(magicMirror)} />
+      {allWork.map((work) => <ClientWork key={work.title} work={portfolioPreview(work)} />)}
       <section className="portfolio-more" aria-label="More footage">
         <header className="portfolio-more-head">
           <span className="chapter-tag">The full reel</span>
           <h2>More <em>footage</em></h2>
           <p>Every extra clip and frame from the booths above. Tap a clip to hear it.</p>
         </header>
-        {[scribbleBooth, magicMirror].map((work, g) => {
+        {allWork.map((work, g) => {
           const videos = work.videos.slice(PREVIEW_VIDEOS);
           const images = work.images.slice(PREVIEW_IMAGES);
           if (!videos.length && !images.length) return null;
@@ -72,7 +71,7 @@ export default function PortfolioPage() {
           );
         })}
       </section>
-      <section className="portfolio-disclosure"><span>Transparency note</span><p>Scribble Booth and Magic Mirror media is from delivered client events. No client names, results or testimonials have been invented.</p></section>
+      <section className="portfolio-disclosure"><span>Transparency note</span><p>All footage on this page is from delivered client events. No client names, results or testimonials have been invented.</p></section>
       <section className="mini-cta"><p>Picture your event here.</p><h2>Let’s create the<br/>next standout frame.</h2><Link href="/contact" className="button button-light">Start an enquiry <ArrowUpRight /></Link></section>
     </>
   );

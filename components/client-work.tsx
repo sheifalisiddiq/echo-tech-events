@@ -4,12 +4,12 @@ import Image from "next/image";
 import { useRef } from "react";
 import { AutoplayVideo } from "@/components/autoplay-video";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { scribbleBooth, type ClientWorkSet } from "@/lib/client-work";
+import type { ClientWorkSet } from "@/lib/client-work";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /** Animated portfolio: pinned horizontal reel on desktop, then screens that fly in on scroll. */
-export function ClientWork({ work = scribbleBooth }: { work?: ClientWorkSet }) {
+export function ClientWork({ work }: { work: ClientWorkSet }) {
   const root = useRef<HTMLElement>(null);
   const pin = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
