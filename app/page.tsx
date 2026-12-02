@@ -5,13 +5,12 @@ import { ParallaxImage } from "@/components/parallax-image";
 import { Reveal } from "@/components/reveal";
 import { Hero } from "@/components/home/hero";
 import { ClientsMarquee } from "@/components/home/clients-marquee";
-import { OccasionOrbit } from "@/components/home/occasion-orbit";
 import { PortfolioPreview } from "@/components/home/portfolio-preview";
 import { ProcessJourney } from "@/components/home/process-journey";
 import { ReviewsSection } from "@/components/home/reviews-flow";
 import { SignatureRail } from "@/components/home/signature-rail";
 import { WhyStack } from "@/components/home/why-stack";
-import { faq, featured, occasions, reviews, testimonials } from "@/lib/data";
+import { faq, featured, reviews, testimonials } from "@/lib/data";
 
 const heroImages = [
   { desktop: "/hero-home-v2/brand-desktop.png", mobile: "/hero-home-v2/brand-mobile.png" },
@@ -48,13 +47,10 @@ export default function HomePage() {
 
       <div className="ticker" aria-hidden="true"><div>{[0, 1].map((half) => <span key={half}>{Array.from({ length: 4 }, () => "PHOTO · MOTION · AI · INTERACTION · BRAND EXPERIENCE · ").join("")}</span>)}</div></div>
 
-
-      <OccasionOrbit items={occasions} />
-
       <section className="why2" data-chapter="Experience">
         <div className="why2-head">
           <div>
-            <span className="chapter-tag">04 / Why ECHO</span>
+            <span className="chapter-tag">03 / Why ECHO</span>
             <h2>Why brands<br />choose <em>ECHO.</em></h2>
           </div>
           <div className="why2-intro">
@@ -70,7 +66,7 @@ export default function HomePage() {
       <ReviewsSection reviews={reviews} testimonials={testimonials} />
 
       <section className="section faq-section" data-chapter="Echo">
-        <div className="faq-title"><span className="chapter-tag">07 / Questions, answered</span><h2>Before we<br />begin.</h2><p>Have something specific in mind? Share the details and we’ll shape the right starting point.</p><Link href="/contact" className="text-link light">Ask a question <ArrowUpRight /></Link></div>
+        <div className="faq-title"><span className="chapter-tag">06 / Questions, answered</span><h2>Before we<br />begin.</h2><p>Have something specific in mind? Share the details and we’ll shape the right starting point.</p><Link href="/contact" className="text-link light">Ask a question <ArrowUpRight /></Link></div>
         <FAQList items={faq} />
       </section>
 

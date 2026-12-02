@@ -82,7 +82,7 @@ export function ReviewsSection({ reviews, testimonials }: { reviews: Review[]; t
     <section className="reviews-section" data-chapter="Share">
       <div className="reviews-head">
         <Reveal>
-          <span className="chapter-tag">06 / Client voices</span>
+          <span className="chapter-tag">05 / Client voices</span>
           <h2>Heard from<br /><em>the room.</em></h2>
         </Reveal>
         <Reveal delay={0.1} className="rv-score">
