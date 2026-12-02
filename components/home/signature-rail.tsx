@@ -115,11 +115,10 @@ export function SignatureRail({ items }: { items: Experience[] }) {
               {item.video ? (
                 <AutoplayVideo video={{ src: item.video, poster: item.poster ?? item.image, width: 720, height: 1280, title: `${item.title} footage` }} />
               ) : (
-                <ParallaxImage src={item.image} alt={`Demonstration visual for ${item.title}`} axis="x" speed={9} containerAnimation={rail} sizes="(max-width: 1024px) 80vw, 34vw" />
+                <ParallaxImage src={item.image} alt={`${item.title} by ECHO BOOTHS`} axis="x" speed={9} containerAnimation={rail} sizes="(max-width: 1024px) 80vw, 34vw" />
               )}
               <div className="card-shade" />
               <span className="sig-num" aria-hidden="true">0{index + 1}</span>
-              {!item.video && <div className="demo-tag">Demo media</div>}
               <div className="sig-body">
                 <span>{item.category} experience</span>
                 <h3>{item.shortTitle}</h3>

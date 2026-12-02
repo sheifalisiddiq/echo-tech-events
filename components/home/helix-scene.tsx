@@ -154,7 +154,7 @@ export default function HelixScene() {
       const img = new Image();
       img.crossOrigin = "anonymous";
       img.decoding = "async";
-      img.src = item.image.replace("w=1800", "w=760");
+      img.src = `/_next/image?url=${encodeURIComponent(item.image)}&w=750&q=75`;
       img.onload = () => {
         drawCard(ctx, i, item, img);
         texture.needsUpdate = true;

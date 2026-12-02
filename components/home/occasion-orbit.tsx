@@ -129,7 +129,7 @@ export function OccasionOrbit({ items }: { items: readonly Occasion[] }) {
         <div className="orbit-ring" ref={ring} style={{ transformStyle: "preserve-3d" }}>
           {items.map(([name, , image], i) => (
             <div key={name} className="orbit-card" style={{ transform: `rotateY(${i * step}deg) translateZ(${radius}px)` }}>
-              <Image src={image} alt={`Demonstration visual for ${name}`} fill sizes="340px" draggable={false} />
+              <Image src={image} alt={`ECHO BOOTHS at ${name}`} fill sizes="340px" draggable={false} />
               <em>0{i + 1}</em>
               <span>{name}</span>
             </div>

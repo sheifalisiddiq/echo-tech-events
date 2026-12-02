@@ -27,8 +27,7 @@ export default function AboutPage() {
         <div className="statement-aside"><span className="eyebrow dark">Our point of view</span><p>We bring together strong visual presentation, guest interaction and event-minded execution. The result is an experience that feels considered from first glance to final share.</p></div>
       </section>
       <section className="about-image-band">
-        <ParallaxImage src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=2200&q=90" alt="Demonstration image of an elevated event environment" speed={12} />
-        <span className="demo-tag">Demo media / art direction reference</span>
+        <ParallaxImage src="/classic-booth/classic-booth-shot-1.webp" alt="ECHO BOOTHS classic photobooth at a delivered outdoor event" speed={12} />
         <div><span>Dubai based</span><span>UAE focused</span><span>Experience led</span></div>
       </section>
       <section className="section capability-section">
@@ -38,8 +37,8 @@ export default function AboutPage() {
       <section className="brand-position">
         <div className="brand-position-copy"><span className="eyebrow dark">Built for the room</span><h2>Corporate clarity.<br/>Creative energy.<br/><em>Luxury restraint.</em></h2><p>From board-level gatherings to public-facing activations, the visual language can flex while the standard of presentation stays consistent.</p></div>
         <div className="brand-position-visual">
-          <ParallaxImage src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1200&q=90" alt="Demonstration visual of event lighting" speed={8} sizes="50vw" />
-          <span>Concept image</span>
+          <ParallaxImage src="/custom-branding/custom-branding-shot-1.webp" alt="Customized branding photobooth delivered by ECHO BOOTHS" speed={8} sizes="50vw" />
+          <span>Delivered event</span>
         </div>
       </section>
       <section className="mini-cta"><p>Have an event in mind?</p><h2>Let’s shape the<br/>experience together.</h2><Link href="/contact" className="button button-light">Start a conversation <ArrowUpRight /></Link></section>
