@@ -32,7 +32,7 @@ export async function POST(request: Request) {
   if (!apiKey || !to) {
     return Response.json({ error: "Email is not configured yet." }, { status: 503 });
   }
-  const from = process.env.CONTACT_FROM_EMAIL || "ECHO TECH EVENTS <onboarding@resend.dev>";
+  const from = process.env.CONTACT_FROM_EMAIL || "ECHO BOOTHS <onboarding@resend.dev>";
 
   const value = (k: string) => {
     const v = body[k];

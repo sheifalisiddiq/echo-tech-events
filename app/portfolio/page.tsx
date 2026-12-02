@@ -7,7 +7,7 @@ import { ClientWork } from "@/components/client-work";
 import { VideoGallery } from "@/components/video-gallery";
 import { allWork, portfolioPreview, PREVIEW_IMAGES, PREVIEW_VIDEOS, workBySlug } from "@/lib/client-work";
 
-export const metadata: Metadata = { title: "Portfolio", description: "Explore the visual direction for ECHO TECH EVENTS projects across corporate, brand, government and private events." };
+export const metadata: Metadata = { title: "Portfolio", description: "Explore the visual direction for ECHO BOOTHS projects across corporate, brand, government and private events." };
 
 const boothLinks = Object.entries(workBySlug).map(([slug, work]) => ({ slug, work }));
 

@@ -4,7 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { ParallaxImage } from "@/components/parallax-image";
 
-export const metadata: Metadata = { title: "About", description: "Meet ECHO TECH EVENTS, a Dubai-based event technology and experiential entertainment company." };
+export const metadata: Metadata = { title: "About", description: "Meet ECHO BOOTHS, a Dubai-based event technology and experiential entertainment company." };
 
 const capabilities = [
   ["Creative direction", "Shaping the guest journey and visual presentation around the event context."],
@@ -18,8 +18,8 @@ export default function AboutPage() {
     <>
       <section className="page-hero about-hero">
         <div className="hero-photo" aria-hidden="true"><ParallaxImage src="/hero-booth-about.png" alt="" speed={14} /></div>
-        <div><span className="eyebrow">About / ECHO TECH EVENTS</span><h1>We turn event<br/>technology into<br/><em>human moments.</em></h1></div>
-        <p>Based in Dubai, ECHO TECH EVENTS creates premium photo, video, AI and interactive experiences for ambitious events across the UAE.</p>
+        <div><span className="eyebrow">About / ECHO BOOTHS</span><h1>We turn event<br/>technology into<br/><em>human moments.</em></h1></div>
+        <p>Based in Dubai, ECHO BOOTHS creates premium photo, video, AI and interactive experiences for ambitious events across the UAE.</p>
         <span className="page-number">A / 01</span>
       </section>
       <section className="about-statement">

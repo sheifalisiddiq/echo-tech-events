@@ -12,9 +12,9 @@ import { ScrollProgress } from "@/components/scroll-progress";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://echotechevents.example"),
-  title: { default: "ECHO TECH EVENTS | Premium Event Technology Dubai", template: "%s | ECHO TECH EVENTS" },
+  title: { default: "ECHO BOOTHS | Premium Photo Booths & Event Technology Dubai", template: "%s | ECHO BOOTHS" },
   description: "Premium photo booths, interactive event technology and customized event experiences in Dubai and across the UAE.",
-  openGraph: { title: "ECHO TECH EVENTS", description: "Premium event technology and experiential entertainment in Dubai.", type: "website" },
+  openGraph: { title: "ECHO BOOTHS", description: "Premium event technology and experiential entertainment in Dubai.", type: "website" },
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#05070a" };

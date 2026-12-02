@@ -139,7 +139,7 @@ export function Preloader() {
             />
           </svg>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="pl-logo" src="/echo-crown.png" alt="" width={640} height={456} />
+          <img className="pl-logo" src="/brand/echo-booths-full.png" alt="" width={860} height={384} />
         </div>
         <p className="pl-tag">
           <span>Engineering</span> <span>the</span> <span>moment</span>

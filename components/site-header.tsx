@@ -1,11 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { motion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { isReady, lockScroll, unlockScroll } from "@/lib/scroll";
 
 const links = [
@@ -15,52 +15,10 @@ const links = [
   ["Contact", "/contact"],
 ] as const;
 
-const COIN_LAYERS = Array.from({ length: 9 }, (_, i) => i - 4);
-
-/** Extruded 3D crown: stacked layers spin with page scroll and flip on hover. */
-function LogoCoin() {
-  const coinRef = useRef<HTMLSpanElement>(null);
-  const spin = useRef({ scroll: 0, hover: 0 });
-
-  useEffect(() => {
-    const el = coinRef.current;
-    if (!el) return;
-    const state = spin.current;
-    const render = () => { gsap.set(el, { rotationY: state.scroll + state.hover }); };
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const trigger = ScrollTrigger.create({
-      start: 0,
-      end: "max",
-      onUpdate: (self) => {
-        gsap.to(state, { scroll: self.progress * 720, duration: 0.6, ease: "power2.out", overwrite: "auto", onUpdate: render });
-      },
-    });
-    return () => trigger.kill();
-  }, []);
-
-  const flip = () => {
-    const el = coinRef.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const state = spin.current;
-    gsap.to(state, {
-      hover: state.hover + 360,
-      duration: 1.1,
-      ease: "power3.inOut",
-      overwrite: false,
-      onUpdate: () => { gsap.set(el, { rotationY: state.scroll + state.hover }); },
-    });
-  };
-
+function BrandLogo() {
   return (
-    <Link href="/" className="brand" aria-label="ECHO TECH EVENTS home" onPointerEnter={flip}>
-      <span className="logo-stage" aria-hidden="true">
-        <span className="logo-coin" ref={coinRef}>
-          {COIN_LAYERS.map((z) => (
-            <span key={z} className={`coin-layer${z === 4 ? " front" : ""}`} style={{ transform: `translateZ(${z * 1.1}px)` }} />
-          ))}
-        </span>
-      </span>
-      <span className="brand-word" aria-hidden="true">ECHO<small>Tech Events</small></span>
+    <Link href="/" className="brand" aria-label="ECHO BOOTHS home">
+      <Image className="brand-logo" src="/brand/echo-booths-wordmark.png" alt="ECHO BOOTHS" width={640} height={246} sizes="120px" priority />
     </Link>
   );
 }
@@ -159,7 +117,7 @@ export function SiteHeader() {
       <header className="site-header" data-hidden={hidden && !open} data-scrolled={scrolled} data-tone={tone} data-refract={refract}>
         <div className="glass-nav" ref={glassRef} onPointerMove={onPointerMove}>
           <span className="glass-sheen" aria-hidden="true" />
-          <LogoCoin />
+          <BrandLogo />
           <nav className="desktop-nav" aria-label="Primary navigation" onPointerLeave={() => setHovered(null)}>
             {links.map(([label, href]) => (
               <Link key={href} href={href} className={isActive(href) ? "active" : ""} onPointerEnter={() => setHovered(href)} onFocus={() => setHovered(href)} onBlur={() => setHovered(null)}>

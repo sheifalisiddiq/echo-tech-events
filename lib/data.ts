@@ -69,7 +69,7 @@ export const occasions = [
 ] as const;
 
 export const faq = [
-  ["Where does ECHO TECH EVENTS operate?", "ECHO is based in Dubai and creates event experiences across Dubai and the UAE. Availability for a specific date and location is confirmed during quotation."],
+  ["Where does ECHO BOOTHS operate?", "ECHO is based in Dubai and creates event experiences across Dubai and the UAE. Availability for a specific date and location is confirmed during quotation."],
   ["Can the experience be customized for our brand?", "Yes. Depending on the selected experience, customization can include visual overlays, print layouts, digital backgrounds, physical styling and guest-facing screens."],
   ["How far in advance should we enquire?", "Early enquiries are recommended, especially for peak event dates. Share your date and preferred experience and the team can confirm availability."],
   ["Does ECHO handle setup and on-site operation?", "ECHO plans the equipment setup and event execution requirements with you. The exact staffing and support scope is outlined in the quotation."],

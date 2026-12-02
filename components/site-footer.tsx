@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Facebook, Instagram, MessageCircle } from "lucide-react";
 
@@ -17,9 +18,8 @@ export function SiteFooter() {
     <footer className="footer">
       <div className="footer-top">
         <div className="footer-brand">
-          <Link href="/" className="footer-lockup" aria-label="ECHO TECH EVENTS home">
-            <span className="footer-crown" aria-hidden="true" />
-            <span className="footer-word"><strong>ECHO</strong><small>Tech Events</small></span>
+          <Link href="/" className="footer-lockup" aria-label="ECHO BOOTHS home">
+            <Image className="footer-logo-img" src="/brand/echo-booths-full.png" alt="ECHO BOOTHS — Engage, Create, Host, Optimise" width={860} height={384} sizes="260px" />
           </Link>
           <p>Premium event technology and experiential entertainment, based in Dubai.</p>
           <Link href="/contact" className="button footer-cta">Request a quote <ArrowUpRight /></Link>
@@ -36,7 +36,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="footer-bottom">
-        <span>© {new Date().getFullYear()} ECHO TECH EVENTS</span>
+        <span>© {new Date().getFullYear()} ECHO BOOTHS</span>
         <span>Dubai · United Arab Emirates</span>
         <Link href="/contact">Plan an experience <ArrowUpRight size={15}/></Link>
       </div>

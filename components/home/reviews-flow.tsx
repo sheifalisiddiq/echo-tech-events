@@ -67,7 +67,7 @@ function SlideCard({ slide }: { slide: Slide }) {
         </a>
       </div>
       <details className="rv-reply">
-        <summary>Reply from ECHO TECH EVENTS</summary>
+        <summary>Reply from ECHO BOOTHS</summary>
         <p>{review.ownerReply}</p>
       </details>
     </article>
