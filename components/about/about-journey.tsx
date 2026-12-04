@@ -1,9 +1,7 @@
 "use client";
 
-import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { ArrowDown } from "lucide-react";
-import { AutoplayVideo } from "@/components/autoplay-video";
 import { DESKTOP_MOTION, gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { onEchoReady } from "@/lib/scroll";
 import {
@@ -11,9 +9,25 @@ import {
   aboutValues,
   eventTypes,
   futureClose,
+  highlightTerms,
   philosophyQuote,
   purposeLines,
 } from "@/lib/about-content";
+
+const highlightPattern = new RegExp(`(${highlightTerms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`, "g");
+
+/** Light up founder names and brand names inside a paragraph. */
+function Highlight({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(highlightPattern).map((part, i) =>
+        (highlightTerms as readonly string[]).includes(part)
+          ? <mark className="aj-hl" key={i}>{part}</mark>
+          : <Fragment key={i}>{part}</Fragment>,
+      )}
+    </>
+  );
+}
 
 /** Split a sentence into word spans so the scene can light it up word by word. */
 function Words({ text }: { text: string }) {
@@ -37,7 +51,8 @@ function Signature({ chapter }: { chapter: AboutChapter }) {
         <div className="aj-facts">
           <div className="aj-fact aj-stamp"><small>Founded</small><b>March 2025</b></div>
           <div className="aj-fact"><small>Years in events</small><b><span className="aj-count">07</span></b></div>
-          <div className="aj-fact aj-founders"><small>Founders</small><b><span className="aj-founder l">Vijay Ingle</span> <i>×</i> <span className="aj-founder r">Abdulrehman</span></b></div>
+          <div className="aj-fact aj-founder l"><small>Founder</small><b>Vijay Ingle</b></div>
+          <div className="aj-fact aj-founder r"><small>Co-founder</small><b>Abdulrehman Ismail</b></div>
         </div>
       );
     case "services":
@@ -98,7 +113,7 @@ function Signature({ chapter }: { chapter: AboutChapter }) {
   }
 }
 
-function Scene({ chapter, index, total }: { chapter: AboutChapter; index: number; total: number }) {
+function Scene({ chapter, next, index, total }: { chapter: AboutChapter; next?: AboutChapter; index: number; total: number }) {
   const steps = 3 + chapter.body.length + (chapter.kind === "values" ? 4 : 0) + (chapter.kind === "purpose" ? 2 : 0);
   return (
     <section
@@ -110,13 +125,11 @@ function Scene({ chapter, index, total }: { chapter: AboutChapter; index: number
       style={{ "--steps": steps } as React.CSSProperties}
     >
       <div className="aj-sticky">
-        <div className="aj-scene-bg" aria-hidden="true">
-          <Image src={chapter.poster} alt="" fill sizes="100vw" />
-        </div>
+        <div className="aj-glow" aria-hidden="true" />
         <div className="aj-content">
           <header className="aj-head">
             <span className="aj-num" aria-hidden="true">{chapter.number}</span>
-            <span className="aj-label">{chapter.number} / {String(total).padStart(2, "0")} — {chapter.label}</span>
+            <span className="aj-label">Chapter {chapter.number} / {String(total).padStart(2, "0")} — {chapter.label}</span>
             <h2 className="aj-title">
               <span className="aj-line"><span>{chapter.title[0]}</span></span>{" "}
               <span className="aj-line"><em>{chapter.title[1]}</em></span>
@@ -124,13 +137,15 @@ function Scene({ chapter, index, total }: { chapter: AboutChapter; index: number
           </header>
           <div className="aj-copy">
             <p className="aj-lead"><Words text={chapter.lead} /></p>
-            {chapter.body.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
-          </div>
-          <div className="aj-inline-video">
-            <AutoplayVideo video={{ src: chapter.video, poster: chapter.poster, width: 720, height: 1280, title: `${chapter.label} — ECHO BOOTHS footage` }} />
+            {chapter.body.map((p) => <p key={p.slice(0, 24)}><Highlight text={p} /></p>)}
           </div>
         </div>
         <Signature chapter={chapter} />
+        <a className="aj-next" href={next ? `#${next.id}` : "#begin"}>
+          <span>{next ? `Next — Chapter ${next.number}` : "The next chapter"}</span>
+          <b>{next ? next.label : "Your story starts here"}</b>
+          <ArrowDown aria-hidden="true" />
+        </a>
       </div>
     </section>
   );
@@ -159,6 +174,7 @@ function buildScene(scene: HTMLElement) {
   tl.fromTo(q(".aj-num"), { clipPath: "inset(0 100% 0 0)", opacity: 0.2 }, { clipPath: "inset(0 0% 0 0)", opacity: 1, duration: 1.2 }, kind === "purpose" ? "<" : 0)
     .fromTo(q(".aj-label"), { opacity: 0, x: -30 }, { opacity: 1, x: 0 }, "<0.2")
     .fromTo(q(".aj-line > *"), { yPercent: 110 }, { yPercent: 0, stagger: 0.25 }, "<0.1");
+  tl.fromTo(q(".aj-glow"), { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 1.4 }, 0);
 
   // Lead sentence lights up word by word.
   tl.fromTo(q(".aj-lead .aj-word"), { opacity: 0.14 }, { opacity: 1, stagger: 0.04, duration: 0.3, ease: "none" });
@@ -170,6 +186,8 @@ function buildScene(scene: HTMLElement) {
     const prev = paras[i - 1];
     tl.to(prev, { opacity: 0, y: -24, filter: "blur(6px)", duration: 0.6 }, "+=0.5")
       .fromTo(p, { opacity: 0, y: 30, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7 }, "<0.25");
+    const marks = p.querySelectorAll(".aj-hl");
+    if (marks.length) tl.fromTo(marks, { backgroundSize: "0% 100%" }, { backgroundSize: "100% 100%", stagger: 0.15, duration: 0.5 }, "<0.4");
   });
 
   if (kind === "story") {
@@ -207,32 +225,23 @@ function buildScene(scene: HTMLElement) {
     tl.fromTo(q(".aj-map"), { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 1.5 }, 0.5)
       .to(q(".aj-copy"), { opacity: 0, y: -30, duration: 0.6 }, "+=0.4")
       .fromTo(q(".aj-char"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, stagger: 0.03, duration: 0.2 }, "<0.2")
+      .fromTo(q(".aj-next"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6 }, "+=0.2")
       .to({}, { duration: 0.8 });
     return tl;
   }
 
-  // Hold, then the scene's content lifts away as the next chapter takes over.
-  tl.to(q(".aj-content, .aj-facts, .aj-quote, .aj-values, .aj-purpose, .aj-no1, .aj-rail"), { opacity: 0, y: -50, duration: 0.8, stagger: 0 }, "+=0.6");
+  // The hand-off: a teaser for the next chapter appears, then this scene lifts away.
+  tl.fromTo(q(".aj-next"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6 }, "+=0.4")
+    .to(q(".aj-content, .aj-facts, .aj-quote, .aj-values, .aj-purpose, .aj-no1, .aj-rail, .aj-next"), { opacity: 0, y: -50, duration: 0.8, stagger: 0 }, "+=0.6");
   return tl;
 }
 
 export function AboutJourney({ chapters }: { chapters: readonly AboutChapter[] }) {
   const root = useRef<HTMLDivElement>(null);
-  const videos = useRef<(HTMLVideoElement | null)[]>([]);
   const [active, setActive] = useState(-1);
   const [ready, setReady] = useState(false);
-  const [cinema, setCinema] = useState(false);
 
   useEffect(() => onEchoReady(() => setReady(true)), []);
-
-  // Only the active chapter's footage plays on the stage.
-  useEffect(() => {
-    videos.current.forEach((video, i) => {
-      if (!video) return;
-      if (cinema && i === active) video.play().catch(() => {});
-      else video.pause();
-    });
-  }, [active, cinema]);
 
   useGSAP(
     () => {
@@ -255,14 +264,13 @@ export function AboutJourney({ chapters }: { chapters: readonly AboutChapter[] }
         onLeave: () => setActive(-1),
         onLeaveBack: () => setActive(-1),
         onUpdate: (self) => {
-          const fill = el.querySelector<HTMLElement>(".aj-hud-fill");
+          const fill = el.querySelector<HTMLElement>(".aj-thread-fill");
           if (fill) gsap.set(fill, { scaleY: self.progress });
         },
       });
 
       const mm = gsap.matchMedia();
       mm.add(DESKTOP_MOTION, () => {
-        setCinema(true);
         const intro = el.querySelector<HTMLElement>(".aj-intro");
         const $ = gsap.utils.selector(el);
         const introTl = gsap.timeline({
@@ -270,14 +278,12 @@ export function AboutJourney({ chapters }: { chapters: readonly AboutChapter[] }
         });
         introTl
           .to($(".aj-intro-copy"), { opacity: 0, y: -80, duration: 1 }, 0)
-          .fromTo($(".aj-intro-media"), { clipPath: "inset(0% 0% 0% 0% round 0px)" }, { clipPath: "inset(16% 34% 16% 34% round 28px)", duration: 1.6, ease: "power2.inOut" }, 0.2)
-          .fromTo($(".aj-intro-zoom"), { scale: 1 }, { scale: 1.25, duration: 1.6 }, 0.2)
+          .fromTo($(".aj-intro-orb"), { scale: 1, opacity: 1 }, { scale: 0.35, opacity: 0.5, duration: 1.6, ease: "power2.inOut" }, 0.2)
           .fromTo($(".aj-intro-next"), { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8 }, 1.1)
-          .to($(".aj-intro-media"), { opacity: 0, duration: 0.6 }, 1.8);
+          .to($(".aj-intro-orb"), { opacity: 0, duration: 0.6 }, 1.8);
 
         const timelines = scenes.map(buildScene);
         return () => {
-          setCinema(false);
           introTl.scrollTrigger?.kill();
           introTl.kill();
           timelines.forEach((tl) => { tl.scrollTrigger?.kill(); tl.kill(); });
@@ -293,68 +299,46 @@ export function AboutJourney({ chapters }: { chapters: readonly AboutChapter[] }
     { scope: root },
   );
 
-  const current = chapters[active];
-
   return (
     <div className="aj" ref={root} data-ready={ready}>
       <section className="aj-intro" data-chapter="Prologue">
         <div className="aj-intro-sticky">
-          <div className="aj-intro-media" aria-hidden="true">
-            <div className="aj-intro-zoom">
-              <Image src="/hero-booth-about.png" alt="" fill priority sizes="100vw" />
-            </div>
-          </div>
+          <div className="aj-intro-orb" aria-hidden="true" />
           <div className="aj-intro-copy">
-            <span className="eyebrow">About ECHO BOOTHS — a journey in seven chapters</span>
+            <span className="eyebrow">About ECHO BOOTHS — a story in seven chapters</span>
             <h1>
               <span className="aj-iline"><span>Built on passion.</span></span>
               <span className="aj-iline"><span>Driven by innovation.</span></span>
               <span className="aj-iline"><em>Committed to excellence.</em></span>
             </h1>
-            <p>ECHO BOOTHS creates premium photo booths, interactive entertainment and event technology experiences across the UAE.</p>
-            <a className="aj-cue" href={`#${chapters[0].id}`}><span>Scroll to begin the journey</span><ArrowDown /></a>
+            <p>
+              The story of <mark className="aj-hl">ECHO Booths</mark>, a brand of <mark className="aj-hl">ECHO Tech Events</mark>, founded by{" "}
+              <mark className="aj-hl">Vijay Ingle</mark> and <mark className="aj-hl">Abdulrehman Ismail</mark>.
+            </p>
+            <a className="aj-cue" href={`#${chapters[0].id}`}><span>Scroll to begin the story</span><ArrowDown /></a>
           </div>
-          <p className="aj-intro-next" aria-hidden="true">Chapter 01 — Our Story</p>
+          <p className="aj-intro-next" aria-hidden="true">Chapter 01 — {chapters[0].label}</p>
         </div>
       </section>
 
       <div className="aj-journey">
-        <div className="aj-stage" aria-hidden="true" data-kind={current?.kind ?? "none"}>
-          {chapters.map((c, i) => (
-            <div className="aj-stage-bg" data-on={i === active} key={c.id}>
-              <Image src={c.poster} alt="" fill sizes="40vw" />
-            </div>
-          ))}
-          <div className="aj-vignette" />
-          <div className="aj-frame">
+        <nav className="aj-thread" aria-label="Story chapters" data-on={active >= 0}>
+          <div className="aj-thread-rail"><span className="aj-thread-fill" /></div>
+          <ol>
             {chapters.map((c, i) => (
-              <video
-                key={c.id}
-                ref={(node) => { videos.current[i] = node; }}
-                data-on={i === active}
-                src={c.video}
-                poster={c.poster}
-                muted
-                loop
-                playsInline
-                preload="none"
-              />
+              <li key={c.id} data-state={i === active ? "current" : i < active ? "past" : "ahead"}>
+                <a href={`#${c.id}`} aria-current={i === active ? "step" : undefined}>
+                  <i aria-hidden="true" />
+                  <span>{c.number} · {c.label}</span>
+                </a>
+              </li>
             ))}
-            <span className="aj-frame-tag">{current ? `REC · ${current.label}` : "REC"}</span>
-          </div>
-          <div className="aj-letterbox top" />
-          <div className="aj-letterbox bottom" />
-        </div>
+          </ol>
+        </nav>
 
-        <div className="aj-hud" aria-hidden="true" data-on={active >= 0}>
-          <div className="aj-hud-rail"><span className="aj-hud-fill" /></div>
-          <div className="aj-hud-count">
-            <b key={active}>{current?.number ?? "00"}</b>
-            <span>/ {String(chapters.length).padStart(2, "0")}</span>
-          </div>
-        </div>
-
-        {chapters.map((chapter, i) => <Scene chapter={chapter} index={i} total={chapters.length} key={chapter.id} />)}
+        {chapters.map((chapter, i) => (
+          <Scene chapter={chapter} next={chapters[i + 1]} index={i} total={chapters.length} key={chapter.id} />
+        ))}
       </div>
     </div>
   );

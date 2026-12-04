@@ -12,8 +12,6 @@ export type AboutChapter = {
   /** First paragraph: lit word-by-word as the scene plays. */
   lead: string;
   body: readonly string[];
-  video: string;
-  poster: string;
 };
 
 export const aboutChapters: readonly AboutChapter[] = [
@@ -25,13 +23,11 @@ export const aboutChapters: readonly AboutChapter[] = [
     title: ["Every great brand begins with", "a vision."],
     lead: "Every great brand begins with a vision. Ours began with a passion for events, creativity, technology, and the belief that ordinary moments can become extraordinary experiences.",
     body: [
-      "With seven years of personal experience in the event industry, our founder, Vijay Ingle, developed a deep understanding of what makes an event memorable—not just its setup, but the experiences, emotions, and moments people take home with them.",
-      "Driven by the ambition to build something of his own, Vijay joined hands with Abdulrehman, and in March 2025, they founded ECHO Tech Events. What began as a vision to bring innovative event experiences to the UAE became the foundation of a bigger ambition.",
+      "With seven years of personal experience in the event industry, our Founder, Vijay Ingle, developed a deep understanding of what makes an event memorable—not just its setup, but the experiences, emotions, and moments people take home with them.",
+      "Driven by the ambition to build something of his own, Vijay joined hands with our Co-founder, Abdulrehman Ismail, and in March 2025, they founded ECHO Tech Events. What began as a vision to bring innovative event experiences to the UAE became the foundation of a bigger ambition.",
       "ECHO Booths was born from that vision—a dedicated brand focused on premium photo booths, interactive entertainment, event technology, and creating experiences that bring people together.",
       "Today, we continue to build our journey with creativity, determination, and a vision to become a leading name in the event industry.",
     ],
-    video: "/classic-booth/classic-booth-1.mp4",
-    poster: "/classic-booth/classic-booth-1-poster.jpg",
   },
   {
     id: "what-we-do",
@@ -45,8 +41,6 @@ export const aboutChapters: readonly AboutChapter[] = [
       "Our experiences go beyond capturing photographs. We create opportunities for people to interact, express themselves, have fun, and connect with brands in meaningful ways.",
       "Through innovative photo booths, immersive video experiences, AI-powered activations, and customised interactive solutions, we help transform events into experiences people remember.",
     ],
-    video: "/360-video-booth/360-video-booth-2.mp4",
-    poster: "/360-video-booth/360-video-booth-2-poster.jpg",
   },
   {
     id: "purpose",
@@ -59,8 +53,6 @@ export const aboutChapters: readonly AboutChapter[] = [
       "Our purpose is to transform ordinary event moments into extraordinary experiences through the perfect combination of innovation, creativity, technology, and professional execution.",
       "Every event is different, every client has a unique vision, and we believe every experience should reflect that.",
     ],
-    video: "/magic-mirror/magic-mirror-3.mp4",
-    poster: "/magic-mirror/magic-mirror-3-poster.jpg",
   },
   {
     id: "philosophy",
@@ -75,8 +67,6 @@ export const aboutChapters: readonly AboutChapter[] = [
       "We believe our clients deserve more than just a booth. They deserve premium experiences, dependable service, attention to detail, and the confidence that their event is in the right hands.",
       "As we grow, one thing will never change: our commitment to quality, our clients, and the experience we deliver.",
     ],
-    video: "/custom-branding/custom-branding-1.mp4",
-    poster: "/custom-branding/custom-branding-1-poster.jpg",
   },
   {
     id: "values",
@@ -86,8 +76,6 @@ export const aboutChapters: readonly AboutChapter[] = [
     title: ["Our", "values."],
     lead: "The standards behind every booth, every activation and every client relationship.",
     body: [],
-    video: "/scribble-video-1.mp4",
-    poster: "/scribble-video-1-poster.jpg",
   },
   {
     id: "vision",
@@ -100,8 +88,6 @@ export const aboutChapters: readonly AboutChapter[] = [
       "We aspire to become the first choice for event agencies, corporates, leading brands, venues, and individuals looking for premium event experiences.",
       "We are not building a business just to be another name in the industry. We are building a brand that aspires to lead it, raise standards, and set new benchmarks for what event technology experiences can be.",
     ],
-    video: "/360-video-booth/360-video-booth-5.mp4",
-    poster: "/360-video-booth/360-video-booth-5-poster.jpg",
   },
   {
     id: "future",
@@ -115,8 +101,6 @@ export const aboutChapters: readonly AboutChapter[] = [
       "Our roadmap is to strengthen our presence throughout the UAE, establish ECHO Booths as a market-leading brand, and eventually expand into international markets with branches across the world.",
       "We understand that building something meaningful takes time, consistency, hard work, and the right standards. We are committed to that journey—one event, one experience, and one relationship at a time.",
     ],
-    video: "/360-video-booth/360-video-booth-1.mp4",
-    poster: "/360-video-booth/360-video-booth-1-poster.jpg",
   },
 ];
 
@@ -136,3 +120,6 @@ export const purposeLines = ["It should create excitement.", "It should encourag
 export const philosophyQuote = ["We don’t aim to grow at the cost of quality.", "We aim to grow because of quality."] as const;
 
 export const futureClose = "Our journey has only just begun.";
+
+/** Names and brands lit up in the About copy. Longest first so full names win over "Vijay". */
+export const highlightTerms = ["Abdulrehman Ismail", "ECHO Tech Events", "Vijay Ingle", "ECHO Booths", "Vijay"] as const;
