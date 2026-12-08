@@ -95,11 +95,6 @@ function Signature({ chapter }: { chapter: AboutChapter }) {
     case "future":
       return (
         <>
-          <div className="aj-map" aria-hidden="true">
-            {[["50%", "52%"], ["44%", "38%"], ["62%", "30%"], ["30%", "60%"], ["74%", "58%"], ["20%", "34%"], ["84%", "40%"]].map(([x, y], i) => (
-              <i key={i} style={{ left: x, top: y, animationDelay: `${i * 0.35}s` }} className={i === 0 ? "home" : ""} />
-            ))}
-          </div>
           <p className="aj-close">
             {futureClose.split(" ").map((word, w, all) => (
               <span key={w}>
@@ -222,8 +217,7 @@ function buildScene(scene: HTMLElement) {
   }
 
   if (kind === "future") {
-    tl.fromTo(q(".aj-map"), { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 1.5 }, 0.5)
-      .to(q(".aj-copy"), { opacity: 0, y: -30, duration: 0.6 }, "+=0.4")
+    tl.to(q(".aj-copy"), { opacity: 0, y: -30, duration: 0.6 }, "+=0.4")
       .fromTo(q(".aj-char"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, stagger: 0.03, duration: 0.2 }, "<0.2")
       .fromTo(q(".aj-next"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6 }, "+=0.2")
       .to({}, { duration: 0.8 });
