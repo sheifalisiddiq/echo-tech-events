@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { VideoGallery } from "@/components/video-gallery";
-import { workBySlug } from "@/lib/client-work";
+import { workBySlug, workCounts } from "@/lib/client-work";
 import { experiences } from "@/lib/data";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const work = workBySlug[slug];
   const item = experiences.find((x) => x.slug === slug);
-  return work && item ? { title: `${item.title} videos`, description: work.description } : {};
+  return work && item ? { title: work.videos.length ? `${item.title} videos` : item.title, description: work.description } : {};
 }
 
 export default async function BoothPage({ params }: PageProps) {
@@ -36,15 +36,16 @@ export default async function BoothPage({ params }: PageProps) {
         <h1>{item.title}</h1>
         <p>{work.description}</p>
         <div className="booth-meta">
-          <span>{work.videos.length} videos</span>
-          {work.images.length > 0 && <span>{work.images.length} {work.images.length === 1 ? "photo" : "photos"}</span>}
+          {workCounts(work).split(" · ").map((c) => <span key={c}>{c}</span>)}
         </div>
         <Link href="/contact" className="button button-light">Request a quote <ArrowUpRight /></Link>
       </section>
 
-      <section className="booth-videos" aria-label={`${item.title} videos`}>
-        <VideoGallery videos={work.videos} />
-      </section>
+      {work.videos.length > 0 && (
+        <section className="booth-videos" aria-label={`${item.title} videos`}>
+          <VideoGallery videos={work.videos} />
+        </section>
+      )}
 
       {work.images.length > 0 && (
         <section className="client-shots-wrap booth-shots">
@@ -65,7 +66,7 @@ export default async function BoothPage({ params }: PageProps) {
           <div>
             {others.map(([key, other]) => (
               <Link key={key} href={`/experiences/${key}`} className="text-link light">
-                {other.title} · {other.videos.length} videos <ArrowUpRight />
+                {other.title} · {workCounts(other)} <ArrowUpRight />
               </Link>
             ))}
           </div>

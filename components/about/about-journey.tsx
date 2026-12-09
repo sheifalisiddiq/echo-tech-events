@@ -273,7 +273,7 @@ export function AboutJourney({ chapters }: { chapters: readonly AboutChapter[] }
         introTl
           .to($(".aj-intro-copy"), { opacity: 0, y: -80, duration: 1 }, 0)
           .fromTo($(".aj-intro-orb"), { scale: 1, opacity: 1 }, { scale: 0.35, opacity: 0.5, duration: 1.6, ease: "power2.inOut" }, 0.2)
-          .fromTo($(".aj-intro-next"), { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8 }, 1.1)
+          .fromTo($(".aj-intro-next"), { opacity: 0, scale: 1.25, filter: "blur(16px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.9 }, 1.0)
           .to($(".aj-intro-orb"), { opacity: 0, duration: 0.6 }, 1.8);
 
         const timelines = scenes.map(buildScene);
@@ -311,7 +311,11 @@ export function AboutJourney({ chapters }: { chapters: readonly AboutChapter[] }
             </p>
             <a className="aj-cue" href={`#${chapters[0].id}`}><span>Scroll to begin the story</span><ArrowDown /></a>
           </div>
-          <p className="aj-intro-next" aria-hidden="true">Chapter 01 — {chapters[0].label}</p>
+          <div className="aj-intro-next" aria-hidden="true">
+            <span>Chapter {chapters[0].number}</span>
+            <b>{chapters[0].label}</b>
+            <i>{chapters[0].title[0]} {chapters[0].title[1]}</i>
+          </div>
         </div>
       </section>
 

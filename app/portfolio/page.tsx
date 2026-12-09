@@ -5,11 +5,12 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { ClientWork } from "@/components/client-work";
 import { VideoGallery } from "@/components/video-gallery";
-import { allWork, portfolioPreview, PREVIEW_IMAGES, PREVIEW_VIDEOS, workBySlug } from "@/lib/client-work";
+import { allWork, portfolioPreview, PREVIEW_IMAGES, PREVIEW_VIDEOS, workBySlug, workCounts, workCover } from "@/lib/client-work";
 
 export const metadata: Metadata = { title: "Portfolio", description: "Explore the visual direction for ECHO BOOTHS projects across corporate, brand, government and private events." };
 
 const boothLinks = Object.entries(workBySlug).map(([slug, work]) => ({ slug, work }));
+const slugOf = new Map(boothLinks.map(({ slug, work }) => [work, slug]));
 
 export default function PortfolioPage() {
   return (
@@ -25,10 +26,10 @@ export default function PortfolioPage() {
         <div className="browse-booths-grid">
           {boothLinks.map(({ slug, work }) => (
             <Link key={slug} href={`/experiences/${slug}`} className="booth-card" data-cursor="view">
-              <Image src={work.videos[0].poster} alt="" fill sizes="(max-width: 760px) 100vw, 50vw" />
+              <Image src={workCover(work)} alt="" fill sizes="(max-width: 760px) 100vw, 50vw" />
               <div className="card-shade" />
               <div className="booth-card-body">
-                <span>{work.category} experience · {work.videos.length} videos</span>
+                <span>{work.category} experience · {workCounts(work)}</span>
                 <h3>{work.title}</h3>
               </div>
               <div className="card-arrow"><ArrowUpRight /></div>
@@ -36,7 +37,18 @@ export default function PortfolioPage() {
           ))}
         </div>
       </section>
-      {allWork.map((work) => <ClientWork key={work.title} work={portfolioPreview(work)} />)}
+      <div className="cases">
+        {allWork.map((work, i) => (
+          <ClientWork
+            key={work.title}
+            work={portfolioPreview(work)}
+            index={i}
+            total={allWork.length}
+            href={slugOf.get(work) && `/experiences/${slugOf.get(work)}`}
+            counts={workCounts(work)}
+          />
+        ))}
+      </div>
       <section className="portfolio-more" aria-label="More footage">
         <header className="portfolio-more-head">
           <span className="chapter-tag">The full reel</span>

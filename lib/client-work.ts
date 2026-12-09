@@ -92,6 +92,111 @@ export const magicMirror: ClientWorkSet = {
   images: [{ src: "/magic-mirror/magic-mirror-shot-1.webp", width: 1280, height: 1706, title: "Magic Mirror at a delivered event" }],
 };
 
+export const glambot: ClientWorkSet = {
+  title: "Glambot",
+  category: "Video",
+  description: "A high-speed robotic camera arm sweeps in for cinematic slow-motion clips, red-carpet style. Real guest videos and setups from delivered events.",
+  imagesLabel: "On the floor",
+  videos: [
+    ...reels("glambot", 4, "Glambot"),
+    { src: "/glambot/glambot-5.mp4", poster: "/glambot/glambot-5-poster.jpg", width: 720, height: 1280, title: "Glambot robotic camera setup" },
+  ],
+  images: [{ src: "/glambot/glambot-shot-1.webp", width: 1280, height: 1706, title: "Glambot robotic camera arm set up for an event" }],
+};
+
+export const photoMosaicWall: ClientWorkSet = {
+  title: "Photo Mosaic Wall",
+  category: "Photo",
+  description: "Every guest photo becomes a tile in one giant branded mosaic that fills in live through the event. Real walls from delivered events.",
+  imagesLabel: "On the floor",
+  videos: [
+    { src: "/photo-mosaic-wall/photo-mosaic-wall-1.mp4", poster: "/photo-mosaic-wall/photo-mosaic-wall-1-poster.jpg", width: 720, height: 1280, title: "Photo Mosaic Wall reel 1" },
+    { src: "/photo-mosaic-wall/photo-mosaic-wall-2.mp4", poster: "/photo-mosaic-wall/photo-mosaic-wall-2-poster.jpg", width: 480, height: 864, title: "Photo Mosaic Wall reel 2" },
+  ],
+  images: [
+    { src: "/photo-mosaic-wall/photo-mosaic-wall-shot-1.webp", width: 1280, height: 948, title: "Corner mosaic wall with guest capture tablet" },
+    { src: "/photo-mosaic-wall/photo-mosaic-wall-shot-2.webp", width: 1280, height: 576, title: "Branded LED photo mosaic wall at a corporate event" },
+  ],
+};
+
+export const antiGravity: ClientWorkSet = {
+  title: "Anti Gravity Photobooth",
+  category: "Immersive",
+  description: "A tilted room set where guests seem to float, fly and hang from the ceiling. Real sets and guest photos from delivered events.",
+  imagesLabel: "Guest photos",
+  videos: reels("anti-gravity", 1, "Anti Gravity Photobooth"),
+  images: [
+    { src: "/anti-gravity/anti-gravity-shot-1.webp", width: 1080, height: 938, title: "Guest flying through a branded anti-gravity room" },
+    { src: "/anti-gravity/anti-gravity-shot-2.webp", width: 1280, height: 854, title: "Guests hanging from the ceiling of a branded hotel room set" },
+    { src: "/anti-gravity/anti-gravity-shot-3.webp", width: 1280, height: 854, title: "Group anti-gravity photo in a hotel room set" },
+    { src: "/anti-gravity/anti-gravity-shot-4.webp", width: 1280, height: 1180, title: "Guest balancing sideways in a branded office set" },
+  ],
+};
+
+export const magazineBooth: ClientWorkSet = {
+  title: "Magazine Photobooth",
+  category: "Photo",
+  description: "Guests step into a life-size magazine cover and walk away as the cover star. Real setups from delivered events.",
+  imagesLabel: "On the floor",
+  videos: [
+    ...reels("magazine-booth", 2, "Magazine Photobooth"),
+    { src: "/magazine-booth/magazine-booth-3.mp4", poster: "/magazine-booth/magazine-booth-3-poster.jpg", width: 720, height: 960, title: "Magazine Photobooth reel 3" },
+  ],
+  images: [
+    { src: "/magazine-booth/magazine-booth-shot-1.webp", width: 1280, height: 1706, title: "Life-size magazine cover booth" },
+    { src: "/magazine-booth/magazine-booth-shot-2.webp", width: 1170, height: 1318, title: "Magazine cover booth with camera setup" },
+  ],
+};
+
+/** Sample looks from the AI effects library: style examples, not delivered-event footage. */
+const AI_EFFECTS: [file: string, name: string, width: number, height: number][] = [
+  ["cinematic-portrait", "Cinematic Portrait", 864, 1184],
+  ["aura-portrait", "Aura Portrait", 896, 1200],
+  ["watercolor-portrait", "Watercolor Portrait", 864, 1184],
+  ["anime-style", "Anime Style", 864, 1184],
+  ["oil-painting", "Oil Painting", 864, 1184],
+  ["renaissance-portrait", "Renaissance Portrait", 864, 1184],
+  ["cyberpunk-portrait", "Cyberpunk Portrait", 896, 1200],
+  ["magazine-photoshoot", "Magazine Photoshoot", 864, 1184],
+  ["3d-cartoon", "3D Cartoon", 864, 1184],
+  ["claymation-style", "Claymation Style", 864, 1184],
+  ["comic-book", "Comic Book", 864, 1184],
+  ["botanical-portrait", "Botanical Portrait", 864, 1184],
+  ["medieval-knight", "Medieval Knight", 864, 1184],
+  ["japanese-samurai", "Japanese Samurai", 864, 1184],
+  ["egyptian-noble", "Egyptian Noble", 864, 1184],
+  ["greek-deity", "Greek Deity", 864, 1184],
+  ["neon-future-city", "Neon Future City", 864, 1184],
+  ["dubai-nights", "Dubai Nights", 864, 1152],
+  ["burj-khalifa", "Burj Khalifa", 896, 1200],
+  ["steampunk-inventor", "Steampunk Inventor", 864, 1184],
+  ["1920s-ball", "1920s Ball", 864, 1184],
+  ["80s-pop-star", "80s Pop Star", 864, 1184],
+  ["tarot-card", "Tarot Card", 864, 1184],
+  ["viking-warrior", "Viking Warrior", 864, 1184],
+];
+
+export const aiPhotoBooth: ClientWorkSet = {
+  title: "AI Photobooth",
+  category: "AI",
+  description: "One photo, endless worlds. Guests pick a style and generative AI turns their portrait into art in seconds. A sample of the effect styles available.",
+  imagesLabel: "AI effect styles",
+  videos: [],
+  images: AI_EFFECTS.map(([file, name, width, height]) => ({ src: `/ai-effects/${file}.webp`, width, height, title: `${name} AI effect` })),
+};
+
+/** "3 videos", "24 photos" or "2 videos · 1 photo" for cards and links. */
+export const workCounts = (w: ClientWorkSet) =>
+  [
+    w.videos.length && `${w.videos.length} video${w.videos.length > 1 ? "s" : ""}`,
+    w.images.length && `${w.images.length} photo${w.images.length > 1 ? "s" : ""}`,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+
+/** Card image for a set: first video poster, else first photo. */
+export const workCover = (w: ClientWorkSet) => w.videos[0]?.poster ?? w.images[0]?.src ?? "/echo-mark.png";
+
 /** Portfolio sections show the first 2 videos + first photo; the rest appears in "More footage" below them. */
 export const PREVIEW_VIDEOS = 2;
 export const PREVIEW_IMAGES = 1;
@@ -111,7 +216,15 @@ export const workBySlug: Record<string, ClientWorkSet> = {
   "360-video-booth": video360,
   "customized-branding-photo-booth": customBranding,
   "classic-photo-booth": classicBooth,
+  "glambot-experience": glambot,
+  "magazine-photo-booth": magazineBooth,
+  "photo-mosaic-wall": photoMosaicWall,
+  "anti-gravity-photo-booth": antiGravity,
+  "ai-photo-booth": aiPhotoBooth,
 };
 
-/** All footage sets shown on the Portfolio page, in display order (Scribble has no booth page). */
-export const allWork: ClientWorkSet[] = [...Object.values(workBySlug), scribbleBooth];
+/**
+ * Delivered-event footage shown in the Portfolio reels, in display order (Scribble has no booth page).
+ * Sets without video (the AI style samples) keep their booth page but stay out of these reels.
+ */
+export const allWork: ClientWorkSet[] = [...Object.values(workBySlug), scribbleBooth].filter((w) => w.videos.length > 0);
