@@ -426,9 +426,10 @@ h1,h2,h3,p { margin-top: 0; }
 .case-head h2 em { display: block; font-style: normal; font-weight: 500; color: var(--blue); }
 .case-head p { color: #a2a8b1; font-weight: 300; line-height: 1.8; margin: 0; }
 .case-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.8rem; margin-top: 2rem; padding-top: 1.4rem; border-top: 1px solid rgba(255,255,255,.12); font-size: .62rem; letter-spacing: .16em; text-transform: uppercase; color: #8b93a0; }
-.case-link { display: inline-flex; align-items: center; gap: .45rem; color: white; }
-.case-link svg { width: 14px; height: 14px; color: var(--blue); transition: transform .3s ease; }
-.case-link:hover svg { transform: translate(3px, -3px); }
+.case-meta > span:first-child { flex-basis: 100%; }
+.case-more svg { transition: transform .3s ease; }
+.case-more:hover svg { transform: translate(3px, -3px); }
+.case-more-note { color: #c3c9d2; }
 .case-media { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: clamp(.75rem, 1.4vw, 1.25rem); align-items: start; }
 .case-tile { position: relative; margin: 0; aspect-ratio: 2 / 3; max-height: 72vh; overflow: hidden; background: #0d1014; border-radius: var(--r, 4px); }
 .case-tile:nth-child(2) { margin-top: clamp(2rem, 6vh, 4.5rem); }
@@ -505,45 +506,6 @@ h1,h2,h3,p { margin-top: 0; }
 @media (max-width: 760px) { .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Portfolio: browse by experience */
-.browse-booths { padding: clamp(2.5rem, 5vw, 4rem) var(--gutter) 0; }
-.browse-booths-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--grid-gap); margin-top: 1.5rem; }
-.booth-card { position: relative; display: block; min-height: clamp(260px, 32vw, 420px); overflow: hidden; background: #111; border: 1px solid rgba(255,255,255,.1); border-radius: var(--r); isolation: isolate; transition: border-color .3s, box-shadow .4s; }
-.booth-card img { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(.2,.75,.25,1); }
-.booth-card:hover { border-color: var(--neon); box-shadow: 0 0 0 1px var(--neon), 0 0 28px var(--neon-glow); }
-.booth-card:hover img { transform: scale(1.05); }
-.booth-card .card-shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, rgba(2,3,6,.85), rgba(2,3,6,.1) 65%); }
-.booth-card-body { position: absolute; z-index: 2; left: 1.5rem; right: 1.5rem; bottom: 1.4rem; }
-.booth-card-body span { font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; color: #cdd3dc; }
-.booth-card-body h3 { font-family: var(--display); font-size: clamp(1.8rem, 3vw, 3.2rem); line-height: .95; letter-spacing: -.045em; text-transform: uppercase; margin: .5rem 0 0; }
-.booth-card .card-arrow { top: 1.2rem; right: 1.2rem; bottom: auto; }
-.booth-card:hover .card-arrow { background: #fff; color: #000; transform: rotate(45deg); }
-.client-see-all { padding: 1.5rem var(--gutter) 0; }
-.portfolio-more { position: relative; padding: clamp(3.5rem, 8vw, 7rem) var(--gutter); background: radial-gradient(60% 40% at 85% 0%, rgba(36,107,253,.16), transparent 70%), linear-gradient(180deg, #05070c, #02030600); border-top: 1px solid var(--line); }
-.portfolio-more-head { max-width: 760px; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
-.portfolio-more-head h2 { font-family: var(--display); font-size: clamp(3rem, 6vw, 7rem); line-height: .88; letter-spacing: -.06em; text-transform: uppercase; margin: 1.2rem 0 1.2rem; }
-.portfolio-more-head h2 em { font-style: normal; font-weight: 500; color: var(--blue); }
-.portfolio-more-head p { margin: 0; color: var(--muted); font-weight: 300; line-height: 1.7; max-width: 440px; }
-.portfolio-more-group { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
-.portfolio-more-group:first-of-type { margin-top: 0; }
-.portfolio-more-title { display: flex; align-items: baseline; gap: 1.2rem; padding-bottom: 1.2rem; margin-bottom: clamp(1.5rem, 3vw, 2.5rem); border-bottom: 1px solid var(--line); }
-.more-index { font-size: .66rem; letter-spacing: .18em; color: var(--blue-bright); font-variant-numeric: tabular-nums; }
-.portfolio-more-title h3 { flex: 1; font-family: var(--display); font-size: clamp(1.8rem, 3.4vw, 3.6rem); line-height: .95; letter-spacing: -.045em; text-transform: uppercase; margin: 0; }
-.more-count { font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
-.portfolio-more .video-grid { gap: clamp(1rem, 2vw, 1.75rem); }
-.portfolio-more .video-tile { border-radius: var(--r); border-color: rgba(255,255,255,.12); box-shadow: 0 18px 40px -22px rgba(0,0,0,.9); transition: border-color .3s, transform .5s cubic-bezier(.2,.75,.25,1), box-shadow .5s; }
-.portfolio-more .video-tile:nth-child(4n+2), .portfolio-more .video-tile:nth-child(4n+4) { margin-top: clamp(1.25rem, 3vw, 2.75rem); }
-.portfolio-more .video-tile:hover { transform: translateY(-6px); border-color: var(--neon); box-shadow: 0 0 0 1px var(--neon), 0 0 28px var(--neon-glow); }
-.portfolio-more .video-tile::after { content: ""; position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(0deg, rgba(2,3,6,.55), transparent); pointer-events: none; }
-.portfolio-more .video-sound { z-index: 2; }
-.portfolio-more .more-shots { grid-template-columns: repeat(auto-fill, minmax(clamp(140px, 16vw, 220px), 1fr)); margin-top: clamp(1.25rem, 2.5vw, 2.5rem); gap: clamp(1rem, 2vw, 1.75rem); }
-.portfolio-more .more-shots .client-tile { border-radius: var(--r); }
-.portfolio-more .more-body.is-mix { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: clamp(1rem, 2vw, 1.75rem); align-items: start; }
-.portfolio-more .is-mix .video-grid { grid-template-columns: minmax(0, 1fr); }
-.portfolio-more .is-mix .more-shots { margin-top: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.6rem, 1.2vw, 1rem); }
-@media (max-width: 760px) { .portfolio-more .more-body.is-mix { grid-template-columns: 1fr; } .portfolio-more .is-mix .video-grid { max-width: 260px; } .portfolio-more .is-mix .more-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 1100px) { .portfolio-more .video-tile:nth-child(4n+2), .portfolio-more .video-tile:nth-child(4n+4) { margin-top: 0; } .portfolio-more .video-tile:nth-child(3n+2) { margin-top: clamp(1rem, 3vw, 2rem); } }
-@media (max-width: 760px) { .portfolio-more .video-tile:nth-child(3n+2) { margin-top: 0; } .portfolio-more .video-tile:nth-child(even) { margin-top: 1.25rem; } .portfolio-more-title { flex-wrap: wrap; gap: .5rem 1rem; } .portfolio-more-title h3 { flex-basis: 100%; order: 3; } }
-@media (max-width: 760px) { .browse-booths-grid { grid-template-columns: minmax(0, 1fr); } }
 .sig-meter[hidden] { display: none; }
 
 /* Happy clients marquee */
@@ -888,11 +850,10 @@ h1,h2,h3,p { margin-top: 0; }
   .aj { --col-l: calc(var(--gutter) + 6rem); --col-w: min(880px, calc(100vw - var(--col-l) - 10vw)); }
   html:has(.aj-thread) .chapter-rail { display: none; }
   .aj-thread { left: clamp(1.2rem, 2vw, 2rem); height: 58vh; }
-  .aj-thread span { display: block; font-size: .56rem; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; color: #8d949f; opacity: 0; transform: translateX(-6px); transition: opacity .4s, transform .4s var(--ease), color .4s; }
-  .aj-thread li[data-state="current"] span { opacity: 1; transform: none; color: #fff; }
-  .aj-thread a:hover span { opacity: 1; transform: none; }
-  /* Values cards slide across the left edge: keep the thread's label off them (dot still marks the chapter). */
-  .aj-thread li[data-state="current"] a[href="#values"] span { opacity: 0; }
+  /* Labels show on hover/focus only: the chapter eyebrow already names the current chapter, and a
+     persistent label runs into the text column. Dark pill keeps it legible over content. */
+  .aj-thread span { display: block; font-size: .56rem; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; color: #fff; background: rgba(5,7,10,.9); padding: .45em .8em; border-radius: 999px; opacity: 0; transform: translateX(-6px); transition: opacity .4s, transform .4s var(--ease); }
+  .aj-thread a:hover span, .aj-thread a:focus-visible span { opacity: 1; transform: none; }
   .aj-next { position: absolute; left: var(--col-l); bottom: 4vh; opacity: 0; }
   .aj-scene[data-kind="future"] .aj-next { bottom: 10vh; }
 

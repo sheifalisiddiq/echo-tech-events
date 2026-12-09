@@ -197,22 +197,22 @@ export const workCounts = (w: ClientWorkSet) =>
 /** Card image for a set: first video poster, else first photo. */
 export const workCover = (w: ClientWorkSet) => w.videos[0]?.poster ?? w.images[0]?.src ?? "/echo-mark.png";
 
-/** Portfolio sections show the first 2 videos + first photo; the rest appears in "More footage" below them. */
+/** Portfolio sections preview 3 tiles: 2 clips + 1 photo, or 3 photos for a photo-only set. The rest is on the booth page. */
 export const PREVIEW_VIDEOS = 2;
 export const PREVIEW_IMAGES = 1;
-export const portfolioPreview = (w: ClientWorkSet): ClientWorkSet => ({
-  ...w,
-  videos: w.videos.slice(0, PREVIEW_VIDEOS),
-  images: w.images.slice(0, PREVIEW_IMAGES),
-});
+export const portfolioPreview = (w: ClientWorkSet): ClientWorkSet => {
+  const videos = w.videos.slice(0, PREVIEW_VIDEOS);
+  return { ...w, videos, images: w.images.slice(0, videos.length ? PREVIEW_IMAGES : 3) };
+};
 
 /**
  * Experiences that have real footage, keyed by experience slug. This is the single source of truth:
- * the home rail, the booth pages and the Portfolio category row all read from it. To add a booth,
+ * the booth pages and the Portfolio sections (in this order) read from it. To add a booth,
  * add its clips as a ClientWorkSet above and one line here.
  */
 export const workBySlug: Record<string, ClientWorkSet> = {
   "magic-mirror-selfie-booth": magicMirror,
+  "scribble-booth": scribbleBooth,
   "360-video-booth": video360,
   "customized-branding-photo-booth": customBranding,
   "classic-photo-booth": classicBooth,
@@ -222,9 +222,3 @@ export const workBySlug: Record<string, ClientWorkSet> = {
   "anti-gravity-photo-booth": antiGravity,
   "ai-photo-booth": aiPhotoBooth,
 };
-
-/**
- * Delivered-event footage shown in the Portfolio reels, in display order (Scribble has no booth page).
- * Sets without video (the AI style samples) keep their booth page but stay out of these reels.
- */
-export const allWork: ClientWorkSet[] = [...Object.values(workBySlug), scribbleBooth].filter((w) => w.videos.length > 0);

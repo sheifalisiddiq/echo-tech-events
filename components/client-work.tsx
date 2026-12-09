@@ -19,13 +19,15 @@ type Props = {
   href?: string;
   /** Counts shown in the meta line (the full set, not just the preview). */
   counts?: string;
+  /** Footage waiting on the booth page beyond this preview, e.g. "6 clips · 5 photos more". */
+  more?: string;
 };
 
 /**
  * One delivered booth as an editorial case: title block on one side, a composed strip of
  * clips and a photo on the other. Layout mirrors on alternate entries.
  */
-export function ClientWork({ work, index, total, href, counts }: Props) {
+export function ClientWork({ work, index, total, href, counts, more }: Props) {
   const root = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -94,10 +96,11 @@ export function ClientWork({ work, index, total, href, counts }: Props) {
         <div className="case-meta">
           <span>{counts ?? workCounts(work)}</span>
           {href && (
-            <Link href={href} className="case-link" data-cursor="view">
-              See the full experience <ArrowUpRight />
+            <Link href={href} className="button button-light case-more" data-cursor="view">
+              View more <ArrowUpRight />
             </Link>
           )}
+          {href && more && <span className="case-more-note">{more}</span>}
         </div>
       </header>
       <div className="case-media" style={{ "--n": tiles.length } as React.CSSProperties}>
