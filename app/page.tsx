@@ -5,7 +5,6 @@ import { ParallaxImage } from "@/components/parallax-image";
 import { Reveal } from "@/components/reveal";
 import { Hero } from "@/components/home/hero";
 import { ClientsMarquee } from "@/components/home/clients-marquee";
-import { PortfolioPreview } from "@/components/home/portfolio-preview";
 import { ProcessJourney } from "@/components/home/process-journey";
 import { ReviewsSection } from "@/components/home/reviews-flow";
 import { SignatureRail } from "@/components/home/signature-rail";
@@ -43,14 +42,12 @@ export default function HomePage() {
 
       <SignatureRail items={featured} />
 
-      <PortfolioPreview />
-
       <div className="ticker" aria-hidden="true"><div>{[0, 1].map((half) => <span key={half}>{Array.from({ length: 4 }, () => "PHOTO · MOTION · AI · INTERACTION · BRAND EXPERIENCE · ").join("")}</span>)}</div></div>
 
       <section className="why2" data-chapter="Experience">
         <div className="why2-head">
           <div>
-            <span className="chapter-tag">03 / Why ECHO</span>
+            <span className="chapter-tag">02 / Why ECHO</span>
             <h2>Why brands<br />choose <em>ECHO.</em></h2>
           </div>
           <div className="why2-intro">
@@ -66,7 +63,7 @@ export default function HomePage() {
       <ReviewsSection reviews={reviews} testimonials={testimonials} />
 
       <section className="section faq-section" data-chapter="Echo">
-        <div className="faq-title"><span className="chapter-tag">06 / Questions, answered</span><h2>Before we<br />begin.</h2><p>Have something specific in mind? Share the details and we’ll shape the right starting point.</p><Link href="/contact" className="text-link light">Ask a question <ArrowUpRight /></Link></div>
+        <div className="faq-title"><span className="chapter-tag">05 / Questions, answered</span><h2>Before we<br />begin.</h2><p>Have something specific in mind? Share the details and we’ll shape the right starting point.</p><Link href="/contact" className="text-link light">Ask a question <ArrowUpRight /></Link></div>
         <FAQList items={faq} />
       </section>
 
