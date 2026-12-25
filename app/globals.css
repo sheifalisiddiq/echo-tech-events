@@ -605,18 +605,18 @@ h1,h2,h3,p { margin-top: 0; }
 .reviews-section:before { content: ""; position: absolute; width: 55vw; height: 55vw; left: -20vw; bottom: -30vw; background: radial-gradient(closest-side, rgba(36,107,253,.18), transparent); pointer-events: none; }
 .reviews-head { position: relative; }
 .reviews-head h2 { color: #fff; }
-.rv-score { display: flex; align-items: center; gap: 1.1rem; justify-self: end; padding: 1rem 1.4rem; border: 1px solid var(--line); background: rgba(255,255,255,.03); }
-.rv-score-g svg { display: block; width: 38px; height: 38px; }
+.rv-score { display: flex; align-items: center; gap: .9rem; justify-self: end; padding: .7rem 1.1rem; border: 1px solid var(--line); background: rgba(255,255,255,.03); }
+.rv-score-g svg { display: block; width: 30px; height: 30px; }
 .rv-score-top { display: flex; align-items: center; gap: .8rem; }
-.rv-score strong { font-family: var(--display); font-size: 2.4rem; line-height: 1; letter-spacing: -.04em; }
+.rv-score strong { font-family: var(--display); font-size: 1.8rem; line-height: 1; letter-spacing: -.04em; }
 .rv-score p { margin: .3rem 0 0; color: var(--muted); font-size: .85rem; }
 .rv-stars { display: inline-flex; gap: 2px; }
-.rv-stars svg { width: 18px; height: 18px; fill: #fbbc05; stroke: #fbbc05; }
-.rv-viewport { position: relative; overflow: hidden; margin-inline: calc(var(--gutter) * -1); padding-block: .5rem 1.5rem; }
+.rv-stars svg { width: 15px; height: 15px; fill: #fbbc05; stroke: #fbbc05; }
+.rv-viewport { position: relative; overflow: hidden; margin-inline: calc(var(--gutter) * -1); padding-block: .5rem 1rem; }
 .rv-track { display: flex; width: max-content; animation: rv-slide 70s linear infinite; }
 .rv-viewport:hover .rv-track, .rv-viewport:focus-within .rv-track { animation-play-state: paused; }
 .rv-row { display: flex; align-items: stretch; gap: var(--grid-gap); padding-right: var(--grid-gap); }
-.rv-slide { display: flex; flex: none; width: clamp(300px, 32vw, 460px); }
+.rv-slide { display: flex; flex: none; width: clamp(290px, 28vw, 400px); }
 .tm-card .rv-who { border-top-color: var(--line); }
 @keyframes rv-slide { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) {
@@ -625,12 +625,12 @@ h1,h2,h3,p { margin-top: 0; }
   .rv-row[aria-hidden="true"] { display: none; }
   .rv-slide { scroll-snap-align: start; }
 }
-.rv-card { position: relative; flex: 1; display: flex; flex-direction: column; gap: 1.2rem; padding: clamp(1.6rem, 3vw, 2.6rem); background: linear-gradient(160deg, var(--bg-2), var(--bg-0)); border: 1px solid var(--line); overflow: hidden; transition: transform .5s var(--ease), border-color .5s, box-shadow .5s; }
+.rv-card { position: relative; flex: 1; display: flex; flex-direction: column; gap: .8rem; padding: clamp(1.1rem, 1.6vw, 1.5rem); background: linear-gradient(160deg, var(--bg-2), var(--bg-0)); border: 1px solid var(--line); overflow: hidden; transition: transform .5s var(--ease), border-color .5s, box-shadow .5s; }
 .rv-card:hover { transform: translateY(-6px); border-color: rgba(91,140,255,.5); box-shadow: 0 24px 60px rgba(36,107,253,.2); }
-.rv-mark { position: absolute; top: -.3rem; right: 1.4rem; font-family: var(--display); font-weight: 700; font-size: 9rem; line-height: 1; color: var(--blue); opacity: .22; pointer-events: none; }
-.rv-card blockquote { margin: 0; font-family: var(--display); font-weight: 500; font-size: clamp(1.1rem, 1.5vw, 1.4rem); line-height: 1.45; letter-spacing: -.015em; color: #eef0f4; }
-.rv-who { margin-top: auto; padding-top: 1.4rem; display: flex; align-items: center; gap: .9rem; border-top: 1px solid var(--line); }
-.rv-avatar { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--blue); font-family: var(--display); font-weight: 600; }
+.rv-mark { position: absolute; top: -.3rem; right: 1.4rem; font-family: var(--display); font-weight: 700; font-size: 6rem; line-height: 1; color: var(--blue); opacity: .22; pointer-events: none; }
+.rv-card blockquote { margin: 0; font-family: var(--display); font-weight: 500; font-size: clamp(.95rem, 1.05vw, 1.05rem); line-height: 1.5; letter-spacing: -.015em; color: #eef0f4; }
+.rv-who { margin-top: auto; padding-top: .9rem; display: flex; align-items: center; gap: .7rem; border-top: 1px solid var(--line); }
+.rv-avatar { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--blue); font-family: var(--display); font-weight: 600; font-size: .8rem; }
 .rv-who strong { display: block; font-size: .95rem; }
 .rv-who small { color: var(--muted); font-size: .78rem; }
 .rv-who a { margin-left: auto; display: inline-flex; align-items: center; gap: .45rem; padding: .5rem .85rem; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; transition: background .3s, border-color .3s; }
@@ -638,12 +638,12 @@ h1,h2,h3,p { margin-top: 0; }
 .rv-who a svg { width: 14px; height: 14px; }
 .rv-who a svg:first-child { width: 16px; height: 16px; }
 .rv-reply { border-left: 2px solid var(--blue); background: rgba(36,107,253,.08); }
-.rv-reply summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .85rem 1rem; font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--blue-bright); }
+.rv-reply summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .6rem .85rem; font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--blue-bright); }
 .rv-reply summary::-webkit-details-marker { display: none; }
 .rv-reply summary:after { content: "+"; font-size: 1.2rem; line-height: 1; transition: transform .3s var(--ease); }
 .rv-reply[open] summary:after { transform: rotate(45deg); }
 .rv-reply summary:focus-visible { outline: 2px solid var(--blue-bright); outline-offset: 2px; }
-.rv-reply p { margin: 0; padding: 0 1rem 1.1rem; color: #c3c9d3; font-size: .92rem; line-height: 1.65; white-space: pre-line; }
+.rv-reply p { margin: 0; padding: 0 .85rem .85rem; color: #c3c9d3; font-size: .85rem; line-height: 1.65; white-space: pre-line; }
 @media (max-width: 1024px) { .rv-score { justify-self: start; } }
 .rv-who strong { color: #fff; }
 .rv-who a { color: #fff; }

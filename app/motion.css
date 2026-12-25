@@ -293,9 +293,9 @@ html:not([data-echo-ready]) .cursor { opacity: 0 !important; }
 .process-echo { position: absolute; right: -8vw; top: 50%; width: 46vw; aspect-ratio: 1; transform: translateY(-50%); border-radius: 50%; border: 1px solid rgba(91,140,255,.18); box-shadow: 0 0 0 6vw rgba(36,107,253,.03), 0 0 0 12vw rgba(36,107,253,.02); pointer-events: none; }
 
 /* ---------- Google reviews coverflow ---------- */
-.reviews-section { background: var(--bg-1); color: var(--white); padding: var(--section-y) var(--gutter); overflow: hidden; }
-.reviews-head { display: grid; grid-template-columns: 1.3fr .7fr; gap: 8vw; align-items: end; margin-bottom: var(--head-gap); }
-.reviews-head h2 { font-family: var(--display); font-size: clamp(2.6rem, 4.6vw, 5.4rem); line-height: .94; letter-spacing: -.055em; text-transform: uppercase; margin: 1.2rem 0 0; }
+.reviews-section { background: var(--bg-1); color: var(--white); padding: clamp(2.5rem, 5vw, 4rem) var(--gutter); overflow: hidden; }
+.reviews-head { display: grid; grid-template-columns: 1.3fr .7fr; gap: 8vw; align-items: end; margin-bottom: clamp(1.25rem, 2vw, 1.75rem); }
+.reviews-head h2 { font-family: var(--display); font-size: clamp(2.2rem, 3.8vw, 4.4rem); line-height: .94; letter-spacing: -.055em; text-transform: uppercase; margin: .8rem 0 0; }
 .reviews-head h2 em { font-weight: 500; font-style: normal; color: var(--blue); }
 .reviews-badge { display: flex; flex-direction: column; gap: .8rem; align-items: flex-start; }
 .reviews-badge p { margin: 0; color: var(--muted); line-height: 1.7; max-width: 380px; }
