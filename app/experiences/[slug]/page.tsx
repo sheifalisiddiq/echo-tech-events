@@ -2,10 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowUpRight } from "lucide-react";
+import { HeroCards } from "@/components/hero-cards";
 import { VideoGallery } from "@/components/video-gallery";
-import { workBySlug, workCounts } from "@/lib/client-work";
+import { WhatsAppFloat } from "@/components/whatsapp-float";
+import { WhatsAppIcon } from "@/components/whatsapp-icon";
+import { heroCards, workBySlug, workCounts } from "@/lib/client-work";
 import { experiences } from "@/lib/data";
+import { experienceWhatsAppUrl } from "@/lib/whatsapp";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -28,27 +32,41 @@ export default async function BoothPage({ params }: PageProps) {
 
   const others = Object.entries(workBySlug).filter(([key]) => key !== slug);
 
+  const whatsAppHref = experienceWhatsAppUrl(item.title);
+  const cards = heroCards(work);
+  const { length: clips } = work.videos;
+  const galleryLabel = clips > 1 ? `Watch ${clips} videos` : clips ? "Watch the video" : `See ${work.images.length} photos`;
+
   return (
     <>
       <section className="booth-hero" data-chapter="Selected work">
-        <Link href="/portfolio" className="booth-back"><ArrowLeft /> Portfolio</Link>
-        <span className="eyebrow">{work.category} experience / Dubai UAE</span>
-        <h1>{item.title}</h1>
-        <p>{work.description}</p>
-        <div className="booth-meta">
-          {workCounts(work).split(" · ").map((c) => <span key={c}>{c}</span>)}
+        <div className="booth-hero-bg" aria-hidden="true">
+          <Image src={cards[0].src} alt="" fill loading="eager" sizes="30vw" />
         </div>
-        <Link href="/contact" className="button button-light">Request a quote <ArrowUpRight /></Link>
+        <div className="booth-hero-copy">
+          <Link href="/portfolio" className="booth-back"><ArrowLeft /> Portfolio</Link>
+          <span className="eyebrow">{work.category} experience / Dubai UAE</span>
+          <h1>{item.title}</h1>
+          <p>{work.description}</p>
+          <div className="booth-hero-cta">
+            <a id="booth-whatsapp" href={whatsAppHref} target="_blank" rel="noopener noreferrer" className="wa-button" data-magnetic>
+              <span className="wa-badge"><WhatsAppIcon /></span>
+              <span className="wa-label"><strong>Ask about {item.shortTitle}</strong><small>Chat with us on WhatsApp</small></span>
+            </a>
+            <a href="#gallery" className="booth-watch">{galleryLabel} <ArrowDown /></a>
+          </div>
+        </div>
+        <HeroCards key={slug} cards={cards} />
       </section>
 
       {work.videos.length > 0 && (
-        <section className="booth-videos" aria-label={`${item.title} videos`}>
+        <section id="gallery" className="booth-videos" aria-label={`${item.title} videos`}>
           <VideoGallery videos={work.videos} />
         </section>
       )}
 
       {work.images.length > 0 && (
-        <section className="client-shots-wrap booth-shots">
+        <section id={clips ? undefined : "gallery"} className="client-shots-wrap booth-shots">
           <span className="chapter-tag">{work.imagesLabel ?? "Guest-facing screens"}</span>
           <div className={work.images.length < 4 ? "client-shots is-few" : "client-shots"} style={{ "--n": work.images.length } as React.CSSProperties}>
             {work.images.map((img) => (
@@ -78,6 +96,8 @@ export default async function BoothPage({ params }: PageProps) {
         <h2>Let’s make the<br />moment yours.</h2>
         <Link href="/contact" className="button button-light">Request a quote <ArrowUpRight /></Link>
       </section>
+
+      <WhatsAppFloat href={whatsAppHref} label={`Ask about ${item.shortTitle} on WhatsApp`} watch="booth-whatsapp" />
     </>
   );
 }

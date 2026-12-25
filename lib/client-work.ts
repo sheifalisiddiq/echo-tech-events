@@ -9,6 +9,10 @@ export type ClientWorkSet = {
   images: ClientImage[];
   /** Label above the still images (default "Guest-facing screens"). */
   imagesLabel?: string;
+  /** Booth page hero: indexes in `videos` of the lead clip and the card behind it (default [0, 1]). */
+  heroClips?: [number, number];
+  /** Lead the hero with the first photo instead of a clip; the value is its CSS object-position. */
+  heroPhotoFocus?: string;
   /** Right-edge chapter rail label (default "Selected work"). */
   chapter?: string;
 };
@@ -28,6 +32,7 @@ export const video360: ClientWorkSet = {
   category: "Video",
   description: "Guests step onto the platform while the camera orbits them for a slow-motion, branded clip. Real setups and guest videos from delivered events.",
   imagesLabel: "On the floor",
+  heroClips: [1, 0],
   videos: reels("360-video-booth", 8, "360 Video Booth"),
   images: [],
 };
@@ -37,6 +42,7 @@ export const customBranding: ClientWorkSet = {
   category: "Photo",
   description: "A photobooth wrapped end to end in the client's brand, from the shell to the on-screen flow. Real footage from delivered brand activations.",
   imagesLabel: "On the floor",
+  heroClips: [2, 1],
   videos: reels("custom-branding", 4, "Customized Branding Photobooth"),
   images: [
     { src: "/custom-branding/custom-branding-shot-1.webp", width: 1280, height: 1706, title: "Branded photobooth for a 80th anniversary retail activation" },
@@ -50,6 +56,7 @@ export const classicBooth: ClientWorkSet = {
   category: "Photo",
   description: "The ECHO ring-light booth with instant prints and props, set up for weddings, parties and mall activations. Real footage from delivered events.",
   imagesLabel: "On the floor",
+  heroClips: [2, 6],
   videos: reels("classic-booth", 8, "Classic Photobooth"),
   images: [
     { src: "/classic-booth/classic-booth-shot-1.webp", width: 1280, height: 1706, title: "Classic photobooth with print station at an outdoor event" },
@@ -61,6 +68,7 @@ export const scribbleBooth: ClientWorkSet = {
   title: "Scribble Booth",
   category: "Video",
   description: "Hand-drawn animated accents bring guest clips to life. Real footage and guest-facing screens from a delivered event.",
+  heroClips: [1, 0],
   videos: [
     { src: "/scribble-video-1.mp4", poster: "/scribble-video-1-poster.jpg", width: 720, height: 1280, title: "Scribble Booth reel 1" },
     { src: "/scribble-video-2.mp4", poster: "/scribble-video-2-poster.jpg", width: 720, height: 1280, title: "Scribble Booth reel 2" },
@@ -82,6 +90,7 @@ export const magicMirror: ClientWorkSet = {
   description: "A full-length interactive mirror with guided captures and branded overlays. Real footage from delivered events.",
   chapter: "Selected work",
   imagesLabel: "On the floor",
+  heroClips: [6, 1],
   videos: Array.from({ length: 10 }, (_, i) => ({
     src: `/magic-mirror/magic-mirror-${i + 1}.mp4`,
     poster: `/magic-mirror/magic-mirror-${i + 1}-poster.jpg`,
@@ -97,6 +106,7 @@ export const glambot: ClientWorkSet = {
   category: "Video",
   description: "A high-speed robotic camera arm sweeps in for cinematic slow-motion clips, red-carpet style. Real guest videos and setups from delivered events.",
   imagesLabel: "On the floor",
+  heroClips: [2, 3],
   videos: [
     ...reels("glambot", 4, "Glambot"),
     { src: "/glambot/glambot-5.mp4", poster: "/glambot/glambot-5-poster.jpg", width: 720, height: 1280, title: "Glambot robotic camera setup" },
@@ -109,6 +119,7 @@ export const photoMosaicWall: ClientWorkSet = {
   category: "Photo",
   description: "Every guest photo becomes a tile in one giant branded mosaic that fills in live through the event. Real walls from delivered events.",
   imagesLabel: "On the floor",
+  heroClips: [0, 1],
   videos: [
     { src: "/photo-mosaic-wall/photo-mosaic-wall-1.mp4", poster: "/photo-mosaic-wall/photo-mosaic-wall-1-poster.jpg", width: 720, height: 1280, title: "Photo Mosaic Wall reel 1" },
     { src: "/photo-mosaic-wall/photo-mosaic-wall-2.mp4", poster: "/photo-mosaic-wall/photo-mosaic-wall-2-poster.jpg", width: 480, height: 864, title: "Photo Mosaic Wall reel 2" },
@@ -124,6 +135,7 @@ export const antiGravity: ClientWorkSet = {
   category: "Immersive",
   description: "A tilted room set where guests seem to float, fly and hang from the ceiling. Real sets and guest photos from delivered events.",
   imagesLabel: "Guest photos",
+  heroPhotoFocus: "30% 50%",
   videos: reels("anti-gravity", 1, "Anti Gravity Photobooth"),
   images: [
     { src: "/anti-gravity/anti-gravity-shot-1.webp", width: 1080, height: 938, title: "Guest flying through a branded anti-gravity room" },
@@ -138,6 +150,7 @@ export const magazineBooth: ClientWorkSet = {
   category: "Photo",
   description: "Guests step into a life-size magazine cover and walk away as the cover star. Real setups from delivered events.",
   imagesLabel: "On the floor",
+  heroClips: [2, 0],
   videos: [
     ...reels("magazine-booth", 2, "Magazine Photobooth"),
     { src: "/magazine-booth/magazine-booth-3.mp4", poster: "/magazine-booth/magazine-booth-3-poster.jpg", width: 720, height: 960, title: "Magazine Photobooth reel 3" },
@@ -193,6 +206,19 @@ export const workCounts = (w: ClientWorkSet) =>
   ]
     .filter(Boolean)
     .join(" · ");
+
+export type HeroCard = { src: string; title: string; video?: ClientVideo; focus?: string };
+
+/** Booth page hero cards, front one first: two clips, topped up with photos when a booth has fewer. */
+export const heroCards = (w: ClientWorkSet): HeroCard[] => {
+  const clips = (w.heroClips ?? [0, 1]).flatMap((i): HeroCard[] => {
+    const video = w.videos[i];
+    return video ? [{ src: video.poster, title: video.title, video }] : [];
+  });
+  const photos = w.images.map(({ src, title }): HeroCard => ({ src, title }));
+  const cards = w.heroPhotoFocus ? [{ ...photos[0], focus: w.heroPhotoFocus }, ...clips] : [...clips, ...photos];
+  return cards.slice(0, 2);
+};
 
 /** Card image for a set: first video poster, else first photo. */
 export const workCover = (w: ClientWorkSet) => w.videos[0]?.poster ?? w.images[0]?.src ?? "/echo-mark.png";
