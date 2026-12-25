@@ -524,8 +524,35 @@ h1,h2,h3,p { margin-top: 0; }
 .video-sound span svg { width: 1.1rem; height: 1.1rem; }
 .video-sound[aria-pressed="true"] span, .video-sound:hover span { background: #fff; color: #000; }
 .video-sound:focus-visible { outline: 2px solid var(--neon); outline-offset: -2px; }
-.booth-more { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2.5rem; padding: 0 var(--gutter) clamp(2.5rem, 6vw, 5rem); }
-.booth-more > div { display: flex; flex-wrap: wrap; gap: 1rem 2rem; }
+.booth-more { --more-gap: clamp(.75rem, 1.2vw, 1.25rem); --more-show: 5.3; padding-bottom: clamp(2.5rem, 6vw, 5rem); }
+.more-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin: 0 var(--gutter) clamp(1.25rem, 2.2vw, 2rem); }
+.more-head h2 { margin: 0; font-family: var(--display); font-size: clamp(1.6rem, 2.6vw, 2.75rem); font-weight: 600; line-height: 1.05; letter-spacing: -.04em; text-wrap: balance; }
+.more-nav { flex: none; display: flex; align-items: center; gap: .6rem; }
+.more-all { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; margin-right: .8rem; font-size: .95rem; font-weight: 500; color: #d5dae2; transition: color .3s; }
+.more-all:hover { color: var(--neon); }
+.more-all svg { width: 1.1em; height: 1.1em; }
+.more-nav button { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 1px solid rgba(255,255,255,.3); border-radius: 50%; background: transparent; color: #fff; cursor: pointer; transition: background .3s, color .3s, opacity .3s; }
+.more-nav button svg { width: 19px; height: 19px; }
+.more-nav button:hover:not(:disabled) { background: #fff; color: #000; }
+.more-nav button:disabled { opacity: .3; cursor: default; }
+.more-track { display: flex; gap: var(--more-gap); overflow-x: auto; padding: 4px var(--gutter); scroll-padding-inline: var(--gutter); scroll-snap-type: x proximity; scrollbar-width: none; }
+.more-track::-webkit-scrollbar { display: none; }
+.more-card { position: relative; isolation: isolate; flex: 0 0 calc((100vw - var(--gutter) - 5 * var(--more-gap)) / var(--more-show)); aspect-ratio: 9 / 14; overflow: hidden; border-radius: var(--r); background: var(--bg-2); color: #fff; scroll-snap-align: start; }
+.more-card img, .more-card video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale .8s var(--ease), opacity .35s; }
+.more-card video { opacity: 0; }
+.more-card video.is-playing { opacity: 1; }
+.more-card:after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(0deg, rgba(2,3,6,.92) 0%, rgba(2,3,6,.6) 24%, transparent 52%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
+.more-copy { position: absolute; z-index: 1; inset: auto 0 0; display: grid; gap: .35rem; padding: clamp(.85rem, 1.2vw, 1.25rem); }
+.more-copy strong { font-family: var(--display); font-size: clamp(1rem, 1.35vw, 1.35rem); font-weight: 600; line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
+.more-copy small { font-size: .82rem; color: #ccd2db; }
+.more-arrow { position: absolute; z-index: 1; top: .8rem; right: .8rem; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: rgba(2,3,6,.6); transition: background .3s, color .3s; }
+.more-arrow svg { width: 17px; height: 17px; }
+.more-card:hover img, .more-card:hover video { scale: 1.05; }
+.more-card:hover .more-arrow, .more-card:focus-visible .more-arrow { background: var(--neon); color: #000; }
+.more-card:focus-visible, .more-all:focus-visible, .more-nav button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (max-width: 1100px) { .booth-more { --more-show: 3.3; } .more-card { flex-basis: calc((100vw - var(--gutter) - 3 * var(--more-gap)) / var(--more-show)); } }
+@media (max-width: 760px) { .booth-more { --more-show: 2.2; } .more-card { flex-basis: calc((100vw - var(--gutter) - 2 * var(--more-gap)) / var(--more-show)); } .more-nav button { display: none; } .more-all { margin-right: 0; } }
+@media (prefers-reduced-motion: reduce) { .more-card img, .more-card video { transition: none; } .more-card:hover img { scale: none; } }
 @media (max-width: 1100px) { .video-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 900px) {

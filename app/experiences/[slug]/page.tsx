@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowDown, ArrowLeft, ArrowUpRight } from "lucide-react";
 import { HeroCards } from "@/components/hero-cards";
+import { MoreExperiences } from "@/components/more-experiences";
 import { VideoGallery } from "@/components/video-gallery";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
@@ -30,7 +31,9 @@ export default async function BoothPage({ params }: PageProps) {
   const item = experiences.find((x) => x.slug === slug);
   if (!work || !item) notFound();
 
-  const others = Object.entries(workBySlug).filter(([key]) => key !== slug);
+  const others = Object.entries(workBySlug)
+    .filter(([key]) => key !== slug)
+    .map(([key, other]) => ({ slug: key, title: other.title, counts: workCounts(other), card: heroCards(other)[0] }));
 
   const whatsAppHref = experienceWhatsAppUrl(item.title);
   const cards = heroCards(work);
@@ -78,18 +81,7 @@ export default async function BoothPage({ params }: PageProps) {
         </section>
       )}
 
-      {others.length > 0 && (
-        <section className="booth-more">
-          <span className="chapter-tag">More footage</span>
-          <div>
-            {others.map(([key, other]) => (
-              <Link key={key} href={`/experiences/${key}`} className="text-link light">
-                {other.title} · {workCounts(other)} <ArrowUpRight />
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
+      {others.length > 0 && <MoreExperiences items={others} />}
 
       <section className="mini-cta">
         <p>Bring {item.shortTitle} to your next event.</p>
