@@ -85,7 +85,7 @@ export const scribbleBooth: ClientWorkSet = {
 };
 
 export const magicMirror: ClientWorkSet = {
-  title: "Royal Magic Mirror",
+  title: "Magic Selfie Mirror",
   category: "Photo",
   description: "A full-length interactive mirror with guided captures and branded overlays. Real footage from delivered events.",
   chapter: "Selected work",
@@ -96,9 +96,9 @@ export const magicMirror: ClientWorkSet = {
     poster: `/magic-mirror/magic-mirror-${i + 1}-poster.jpg`,
     width: i === 8 ? 726 : 720,
     height: 1280,
-    title: `Magic Mirror reel ${i + 1}`,
+    title: `Magic Selfie Mirror reel ${i + 1}`,
   })),
-  images: [{ src: "/magic-mirror/magic-mirror-shot-1.webp", width: 1280, height: 1706, title: "Magic Mirror at a delivered event" }],
+  images: [{ src: "/magic-mirror/magic-mirror-shot-1.webp", width: 1280, height: 1706, title: "Magic Selfie Mirror at a delivered event" }],
 };
 
 export const glambot: ClientWorkSet = {

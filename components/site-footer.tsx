@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Facebook, Instagram, MessageCircle } from "lucide-react";
+import { ArrowUpRight, Facebook, Instagram } from "lucide-react";
+import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { WHATSAPP_URL } from "@/lib/whatsapp";
 
 const TikTok = () => (
@@ -11,7 +12,7 @@ const socials = [
   { label: "Instagram", href: "https://www.instagram.com/echotechevent?rpxt=MTM0eHVmMjZteGcx&utm_source=qr", icon: <Instagram /> },
   { label: "TikTok", href: "https://www.tiktok.com/@echo.tech.events?_r=1&_t=ZS-9BLHm3TmpWP", icon: <TikTok /> },
   { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61574805213714", icon: <Facebook /> },
-  { label: "WhatsApp", href: WHATSAPP_URL, icon: <MessageCircle /> },
+  { label: "WhatsApp", href: WHATSAPP_URL, icon: <WhatsAppIcon /> },
 ];
 
 export function SiteFooter() {

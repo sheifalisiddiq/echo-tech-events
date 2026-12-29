@@ -4,9 +4,10 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
-import { ArrowDown, ArrowUpRight, MessageCircle } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { onEchoReady } from "@/lib/scroll";
+import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { WHATSAPP_URL } from "@/lib/whatsapp";
 
 const HeroField = dynamic(() => import("@/components/three/hero-field"), { ssr: false });
@@ -104,7 +105,7 @@ export function Hero({ images }: { images: readonly [HeroImage, HeroImage, HeroI
           <div className="hero-actions" data-hero-fade>
             <Link className="button button-light" href="/portfolio">View our work <ArrowUpRight /></Link>
             <Link className="button button-ghost" href="/contact">Get a quote</Link>
-            <a className="round-link" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp"><MessageCircle /> <span>Chat on<br />WhatsApp</span></a>
+            <a className="round-link" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp"><WhatsAppIcon /> <span>Chat on<br />WhatsApp</span></a>
           </div>
         </div>
       </div>
