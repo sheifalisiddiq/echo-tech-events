@@ -10,8 +10,8 @@ import { isReady, lockScroll, unlockScroll } from "@/lib/scroll";
 
 const links = [
   ["Home", "/"],
-  ["About", "/about"],
   ["Portfolio", "/portfolio"],
+  ["About", "/about"],
   ["Contact", "/contact"],
 ] as const;
 
