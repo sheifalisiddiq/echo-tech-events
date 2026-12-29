@@ -40,7 +40,6 @@ function SlideCard({ slide }: { slide: Slide }) {
   if (slide.kind === "testimonial") {
     return (
       <article className="rv-card tm-card">
-        <span className="rv-mark" aria-hidden="true">“</span>
         <blockquote>{slide.testimonial.text}</blockquote>
         <div className="rv-who">
           <div>
@@ -53,14 +52,12 @@ function SlideCard({ slide }: { slide: Slide }) {
   const { review } = slide;
   return (
     <article className="rv-card">
-      <span className="rv-mark" aria-hidden="true">“</span>
-      <Stars count={review.stars} />
       <blockquote>{review.text}</blockquote>
       <div className="rv-who">
         <span className="rv-avatar" aria-hidden="true">{initials(review.name)}</span>
         <div>
           <strong>{review.name}</strong>
-          <small>{review.when}</small>
+          <span className="rv-meta"><Stars count={review.stars} /><small>{review.when}</small></span>
         </div>
         <a href={review.url} target="_blank" rel="noopener noreferrer" aria-label={`Read ${review.name}'s review on Google`}>
           <GoogleG /> View <ArrowUpRight />
@@ -83,7 +80,7 @@ export function ReviewsSection({ reviews, testimonials }: { reviews: Review[]; t
       <div className="reviews-head">
         <Reveal>
           <span className="chapter-tag">04 / Client voices</span>
-          <h2>Heard from<br /><em>the room.</em></h2>
+          <h2>Heard from <em>the room.</em></h2>
         </Reveal>
         <Reveal delay={0.1} className="rv-score">
           <span className="rv-score-g"><GoogleG /></span>
