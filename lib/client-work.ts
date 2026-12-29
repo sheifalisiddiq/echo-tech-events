@@ -91,17 +91,41 @@ export const magicMirror: ClientWorkSet = {
   chapter: "Selected work",
   imagesLabel: "On the floor",
   heroClips: [6, 1],
-  videos: Array.from({ length: 14 }, (_, i) => ({
-    src: `/magic-mirror/magic-mirror-${i + 1}.mp4`,
-    poster: `/magic-mirror/magic-mirror-${i + 1}-poster.jpg`,
-    width: i === 8 ? 726 : 720,
-    height: 1280,
-    title: `Magic Selfie Mirror reel ${i + 1}`,
-  })),
+  videos: [
+    ...Array.from({ length: 10 }, (_, i) => ({
+      src: `/magic-mirror/magic-mirror-${i + 1}.mp4`,
+      poster: `/magic-mirror/magic-mirror-${i + 1}-poster.jpg`,
+      width: i === 8 ? 726 : 720,
+      height: 1280,
+      title: `Magic Selfie Mirror reel ${i + 1}`,
+    })),
+    ...Array.from({ length: 3 }, (_, i) => ({
+      src: `/magic-mirror/magic-mirror-gold-${i + 1}.mp4`,
+      poster: `/magic-mirror/magic-mirror-gold-${i + 1}-poster.jpg`,
+      width: 720,
+      height: 1280,
+      title: `Gold-framed Magic Selfie Mirror reel ${i + 1}`,
+    })),
+  ],
   images: [
     { src: "/magic-mirror/magic-mirror-shot-1.webp", width: 1280, height: 1706, title: "Magic Selfie Mirror at a delivered event" },
-    { src: "/magic-mirror/magic-mirror-shot-2.webp", width: 1280, height: 1706, title: "Oval Magic Selfie Mirror with print station in a venue lobby" },
-    { src: "/magic-mirror/magic-mirror-shot-3.webp", width: 1280, height: 1706, title: "Oval Magic Selfie Mirror with softbox lighting and instant prints" },
+    { src: "/magic-mirror/magic-mirror-gold-shot-1.webp", width: 1280, height: 1706, title: "Gold-framed Magic Selfie Mirror with red carpet in a hotel lobby" },
+    { src: "/magic-mirror/magic-mirror-gold-shot-2.webp", width: 1280, height: 1706, title: "Gold-framed Magic Selfie Mirror with rope barriers and print station" },
+    { src: "/magic-mirror/magic-mirror-gold-shot-3.webp", width: 966, height: 1600, title: "Gold-framed Magic Selfie Mirror with a custom monogram screen" },
+    { src: "/magic-mirror/magic-mirror-gold-shot-4.webp", width: 1086, height: 1448, title: "Gold-framed Magic Selfie Mirror with an Eid Al Etihad screen" },
+  ],
+};
+
+export const dslrCandy: ClientWorkSet = {
+  title: "DSLR Candy Photobooth",
+  category: "Photo",
+  description: "A sleek oval mirror booth with a built-in camera, glowing light ring and instant prints. Real setups from delivered events.",
+  imagesLabel: "On the floor",
+  heroClips: [0, 1],
+  videos: reels("dslr-candy", 4, "DSLR Candy Photobooth"),
+  images: [
+    { src: "/dslr-candy/dslr-candy-shot-1.webp", width: 1280, height: 1706, title: "DSLR Candy Photobooth with print station in a venue lobby" },
+    { src: "/dslr-candy/dslr-candy-shot-2.webp", width: 1280, height: 1706, title: "DSLR Candy Photobooth with softbox lighting and instant prints" },
   ],
 };
 
@@ -246,6 +270,7 @@ export const workBySlug: Record<string, ClientWorkSet> = {
   "360-video-booth": video360,
   "customized-branding-photo-booth": customBranding,
   "classic-photo-booth": classicBooth,
+  "dslr-candy-photo-booth": dslrCandy,
   "glambot-experience": glambot,
   "magazine-photo-booth": magazineBooth,
   "photo-mosaic-wall": photoMosaicWall,
