@@ -91,14 +91,18 @@ export const magicMirror: ClientWorkSet = {
   chapter: "Selected work",
   imagesLabel: "On the floor",
   heroClips: [6, 1],
-  videos: Array.from({ length: 10 }, (_, i) => ({
+  videos: Array.from({ length: 14 }, (_, i) => ({
     src: `/magic-mirror/magic-mirror-${i + 1}.mp4`,
     poster: `/magic-mirror/magic-mirror-${i + 1}-poster.jpg`,
     width: i === 8 ? 726 : 720,
     height: 1280,
     title: `Magic Selfie Mirror reel ${i + 1}`,
   })),
-  images: [{ src: "/magic-mirror/magic-mirror-shot-1.webp", width: 1280, height: 1706, title: "Magic Selfie Mirror at a delivered event" }],
+  images: [
+    { src: "/magic-mirror/magic-mirror-shot-1.webp", width: 1280, height: 1706, title: "Magic Selfie Mirror at a delivered event" },
+    { src: "/magic-mirror/magic-mirror-shot-2.webp", width: 1280, height: 1706, title: "Oval Magic Selfie Mirror with print station in a venue lobby" },
+    { src: "/magic-mirror/magic-mirror-shot-3.webp", width: 1280, height: 1706, title: "Oval Magic Selfie Mirror with softbox lighting and instant prints" },
+  ],
 };
 
 export const glambot: ClientWorkSet = {
