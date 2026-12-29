@@ -31,7 +31,7 @@ export function SiteFooter() {
           </div>
         </div>
         <div className="footer-links">
-          <div><span>Explore</span><Link href="/">Home</Link><Link href="/about">About</Link><Link href="/portfolio">Portfolio</Link></div>
+          <div><span>Explore</span><Link href="/">Home</Link><Link href="/portfolio">Portfolio</Link><Link href="/about">About</Link></div>
           <div><span>Connect</span><Link href="/contact">Request a quote</Link><Link href="/contact">Contact us</Link></div>
           <div><span>Location</span><p className="footer-pending">Dubai, United Arab Emirates</p></div>
         </div>
