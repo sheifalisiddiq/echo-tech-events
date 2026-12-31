@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowDown, ArrowLeft, ArrowUpRight } from "lucide-react";
 import { HeroCards } from "@/components/hero-cards";
 import { MoreExperiences } from "@/components/more-experiences";
-import { VideoGallery } from "@/components/video-gallery";
+import { MediaGallery } from "@/components/video-gallery";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { heroCards, workBySlug, workCounts } from "@/lib/client-work";
@@ -62,24 +62,9 @@ export default async function BoothPage({ params }: PageProps) {
         <HeroCards key={slug} cards={cards} />
       </section>
 
-      {work.videos.length > 0 && (
-        <section id="gallery" className="booth-videos" aria-label={`${item.title} videos`}>
-          <VideoGallery videos={work.videos} />
-        </section>
-      )}
-
-      {work.images.length > 0 && (
-        <section id={clips ? undefined : "gallery"} className="client-shots-wrap booth-shots">
-          <span className="chapter-tag">{work.imagesLabel ?? "Guest-facing screens"}</span>
-          <div className={work.images.length < 4 ? "client-shots is-few" : "client-shots"} style={{ "--n": work.images.length } as React.CSSProperties}>
-            {work.images.map((img) => (
-              <figure className="client-tile" key={img.src}>
-                <Image src={img.src} alt={img.title} width={img.width} height={img.height} sizes="(max-width: 760px) 50vw, 20vw" />
-              </figure>
-            ))}
-          </div>
-        </section>
-      )}
+      <section id="gallery" className="booth-gallery" aria-label={`${item.title} gallery`}>
+        <MediaGallery label={clips ? "From real events" : work.imagesLabel ?? "Gallery"} videos={work.videos} images={work.images} />
+      </section>
 
       {others.length > 0 && <MoreExperiences items={others} />}
 
