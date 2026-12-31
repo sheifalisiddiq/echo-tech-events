@@ -99,20 +99,24 @@ export const magicMirror: ClientWorkSet = {
       height: 1280,
       title: `Magic Selfie Mirror reel ${i + 1}`,
     })),
-    ...Array.from({ length: 3 }, (_, i) => ({
-      src: `/magic-mirror/magic-mirror-gold-${i + 1}.mp4`,
-      poster: `/magic-mirror/magic-mirror-gold-${i + 1}-poster.jpg`,
-      width: 720,
-      height: 1280,
-      title: `Gold-framed Magic Selfie Mirror reel ${i + 1}`,
-    })),
   ],
   images: [
     { src: "/magic-mirror/magic-mirror-shot-1.webp", width: 1280, height: 1706, title: "Magic Selfie Mirror at a delivered event" },
-    { src: "/magic-mirror/magic-mirror-gold-shot-1.webp", width: 1280, height: 1706, title: "Gold-framed Magic Selfie Mirror with red carpet in a hotel lobby" },
-    { src: "/magic-mirror/magic-mirror-gold-shot-2.webp", width: 1280, height: 1706, title: "Gold-framed Magic Selfie Mirror with rope barriers and print station" },
-    { src: "/magic-mirror/magic-mirror-gold-shot-3.webp", width: 966, height: 1600, title: "Gold-framed Magic Selfie Mirror with a custom monogram screen" },
-    { src: "/magic-mirror/magic-mirror-gold-shot-4.webp", width: 1086, height: 1448, title: "Gold-framed Magic Selfie Mirror with an Eid Al Etihad screen" },
+  ],
+};
+
+export const royalMirror: ClientWorkSet = {
+  title: "Royal Magic Selfie Mirror",
+  category: "Photo",
+  description: "A full-length interactive mirror in an ornate gold frame, made for red-carpet entrances. Real setups from delivered events.",
+  imagesLabel: "On the floor",
+  heroClips: [0, 2],
+  videos: reels("royal-magic-selfie-mirror", 3, "Royal Magic Selfie Mirror"),
+  images: [
+    { src: "/royal-magic-selfie-mirror/royal-magic-selfie-mirror-shot-1.webp", width: 1280, height: 1706, title: "Royal Magic Selfie Mirror with red carpet in a hotel lobby" },
+    { src: "/royal-magic-selfie-mirror/royal-magic-selfie-mirror-shot-2.webp", width: 1280, height: 1706, title: "Royal Magic Selfie Mirror with rope barriers and print station" },
+    { src: "/royal-magic-selfie-mirror/royal-magic-selfie-mirror-shot-3.webp", width: 966, height: 1600, title: "Royal Magic Selfie Mirror with a custom monogram screen" },
+    { src: "/royal-magic-selfie-mirror/royal-magic-selfie-mirror-shot-4.webp", width: 1086, height: 1448, title: "Royal Magic Selfie Mirror with an Eid Al Etihad screen" },
   ],
 };
 
@@ -266,6 +270,7 @@ export const portfolioPreview = (w: ClientWorkSet): ClientWorkSet => {
  */
 export const workBySlug: Record<string, ClientWorkSet> = {
   "magic-mirror-selfie-booth": magicMirror,
+  "royal-magic-selfie-mirror": royalMirror,
   "scribble-booth": scribbleBooth,
   "360-video-booth": video360,
   "customized-branding-photo-booth": customBranding,
