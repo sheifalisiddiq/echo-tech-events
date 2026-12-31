@@ -9,8 +9,8 @@ const TikTok = () => (
 );
 
 const socials = [
-  { label: "Instagram", href: "https://www.instagram.com/echotechevent?rpxt=MTM0eHVmMjZteGcx&utm_source=qr", icon: <Instagram /> },
-  { label: "TikTok", href: "https://www.tiktok.com/@echo.tech.events?_r=1&_t=ZS-9BLHm3TmpWP", icon: <TikTok /> },
+  { label: "Instagram", href: "https://www.instagram.com/echoboothsuae", icon: <Instagram /> },
+  { label: "TikTok", href: "https://www.tiktok.com/@echobooths", icon: <TikTok /> },
   { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61574805213714", icon: <Facebook /> },
   { label: "WhatsApp", href: WHATSAPP_URL, icon: <WhatsAppIcon /> },
 ];
